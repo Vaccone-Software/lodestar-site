@@ -40,15 +40,6 @@
       ],
       "title": "App",
       "properties": {
-        "active-display": {
-          "type": "string",
-          "enum": [
-            "pointer",
-            "focus"
-          ],
-          "description": "How the active display is chosen.",
-          "default": "pointer"
-        },
         "auto-update": {
           "type": "boolean",
           "description": "Keep Lodestar current: check daily, verify the download, apply quietly when idle (installed app only).",
@@ -67,6 +58,16 @@
           "type": "boolean",
           "description": "Once a day, tell the Lodestar site that this Mac used Lodestar: the version, the update channel and how long ago it was installed, with no ID and no tracker. Its own switch, apart from updates (installed app only).",
           "default": true
+        },
+        "reduce-loud-audio": {
+          "type": "string",
+          "enum": [
+            "off",
+            "standard",
+            "strong"
+          ],
+          "description": "Keep headphone volume below a safe level: off, standard (80 dBA at the ear, safe for long listening every day) or strong (75, the most conservative, with the widest margin for long days), assuming Bluetooth headphones reach 110 dBA at full volume and wired ones, which the Mac drives, 120. The volume keys stop there and other raises are put back. On a call (a meeting, chat or browser app holding a microphone) the limit is 12 dB higher, since a call plays speech well under the loudest music. Speakers are never limited.",
+          "default": "off"
         },
         "show-menu-bar": {
           "type": "boolean",
@@ -97,10 +98,10 @@
       "additionalProperties": false,
       "description": "App behavior.",
       "default": {
-        "active-display": "pointer",
         "auto-update": true,
         "channel": "stable",
         "daily-count": true,
+        "reduce-loud-audio": "off",
         "show-menu-bar": true,
         "sounds": true,
         "start-at-login": true,
@@ -224,11 +225,6 @@
           ],
           "title": "Clicks",
           "properties": {
-            "browser": {
-              "type": "string",
-              "description": "Bundle id links go to when no route matches (your previous default browser).",
-              "default": ""
-            },
             "enabled": {
               "type": "boolean",
               "description": "Route links clicked in other apps. Set by the menu-bar flow.",
@@ -238,14 +234,13 @@
           "additionalProperties": false,
           "description": "Links clicked in other apps.",
           "default": {
-            "browser": "",
             "enabled": false
           }
         },
-        "fallback": {
+        "default": {
           "type": "string",
-          "description": "most-recent, or a profile as browser:name (brave:Work).",
-          "default": "most-recent"
+          "description": "Where a link opens when no rule decides, typed in Ask or clicked in any app: a browser (brave, safari, firefox, zen, chrome, edge) to use the profile you were in last, a profile as browser:name (brave:Work), or another browser's bundle id. Empty uses the browser window you were in last. macOS gets this browser back when Lodestar stops routing links.",
+          "default": ""
         },
         "links": {
           "type": "object",
@@ -298,10 +293,9 @@
       "description": "The web bar.",
       "default": {
         "clicks": {
-          "browser": "",
           "enabled": false
         },
-        "fallback": "most-recent",
+        "default": "",
         "links": {},
         "routes": {},
         "search-url": "https://search.brave.com/search?q=%s"
@@ -314,55 +308,20 @@
       ],
       "title": "Scroll",
       "properties": {
-        "smooth": {
-          "type": "boolean",
-          "description": "Constant velocity while held; instant stop on release.",
-          "default": true
-        },
         "speed": {
           "type": "number",
           "minimum": 200,
           "maximum": 4000,
           "x-stoic-clamp": true,
-          "description": "Smooth velocity, pixels per second.",
+          "description": "How fast a held direction key scrolls, pixels per second. Scrolling stops the moment the key is let go.",
           "default": 1800,
           "x-stoic-unit": "px/s"
-        },
-        "step": {
-          "type": "number",
-          "minimum": 10,
-          "maximum": 400,
-          "x-stoic-clamp": true,
-          "description": "Pixels per press when smooth is off.",
-          "default": 60,
-          "x-stoic-unit": "px"
         }
       },
       "additionalProperties": false,
       "description": "Scroll mode.",
       "default": {
-        "smooth": true,
-        "speed": 1800,
-        "step": 60
-      }
-    },
-    "select": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "title": "Select",
-      "properties": {
-        "copy-on-complete": {
-          "type": "boolean",
-          "description": "Copy a completed span to the clipboard the moment its second anchor lands. Escape after only the first anchor copies that word.",
-          "default": false
-        }
-      },
-      "additionalProperties": false,
-      "description": "Select mode.",
-      "default": {
-        "copy-on-complete": false
+        "speed": 1800
       }
     },
     "meetings": {
@@ -388,26 +347,15 @@
         },
         "enabled": {
           "type": "boolean",
-          "description": "Offer the calendar's next meeting as a chip.",
+          "description": "Offer the calendar's next meeting as a chip, five minutes before it starts.",
           "default": false
-        },
-        "lead-minutes": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 120,
-          "x-stoic-integer-spelling": "no fraction or exponent",
-          "x-stoic-clamp": true,
-          "description": "Minutes before the start the chip appears.",
-          "default": 5,
-          "x-stoic-unit": "min"
         }
       },
       "additionalProperties": false,
       "description": "Meetings at the door.",
       "default": {
         "calendars": {},
-        "enabled": false,
-        "lead-minutes": 5
+        "enabled": false
       }
     },
     "clipboard": {
@@ -464,20 +412,6 @@
           "type": "string",
           "description": "The folder an image saved from the clipboard strip lands in. A name typed with a slash in it, or starting with / or ~, chooses another place for that save.",
           "default": "~/Downloads"
-        },
-        "time-zones": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "boolean",
-            "description": "true to read timestamps into this zone too."
-          },
-          "x-stoic-lossy": true,
-          "x-stoic-transform": {
-            "name": "lossy dictionary",
-            "description": "an object whose invalid entries are dropped"
-          },
-          "description": "Zone identifier (Asia/Tokyo) → true. A clip that is only a timestamp is read into your zone, UTC, and these.",
-          "default": {}
         }
       },
       "additionalProperties": false,
@@ -487,8 +421,7 @@
         "exclude": {},
         "exclude-apps": {},
         "max-size-mb": 500,
-        "save-to": "~/Downloads",
-        "time-zones": {}
+        "save-to": "~/Downloads"
       }
     },
     "editor": {
@@ -503,22 +436,6 @@
           "description": "Mark mistakes as you write; lode ⇥ letters the marks.",
           "default": false
         },
-        "language": {
-          "type": "string",
-          "enum": [
-            "",
-            "en_US",
-            "en_GB",
-            "en_CA",
-            "en_AU",
-            "en_NZ",
-            "en_IN",
-            "en_ZA",
-            "en_SG"
-          ],
-          "description": "The spelling the editor holds you to. Empty follows the Mac's language and region.",
-          "default": ""
-        },
         "model": {
           "type": "string",
           "enum": [
@@ -528,7 +445,7 @@
             "standard",
             "full"
           ],
-          "description": "How the editor reads: spelling (no model, any Mac), minimal (Apple's own model), standard (16 GB Macs and up) or full (64 GB and up). Empty picks the one this Mac suits; one this Mac cannot run falls back the same way.",
+          "description": "Leave empty: the editor picks the model this Mac suits, and Settings only says which. A name forces one, for measuring: spelling (no model, any Mac), minimal (Apple's own model), standard (16 GB Macs and up) or full (64 GB and up); one this Mac cannot run falls back the same way.",
           "default": ""
         },
         "skip-apps": {
@@ -550,7 +467,6 @@
       "description": "The editor: marks under mistakes, lode ⇥ to fix.",
       "default": {
         "enabled": false,
-        "language": "",
         "model": "",
         "skip-apps": {}
       }
@@ -616,26 +532,15 @@
         },
         "stand": {
           "type": "boolean",
-          "description": "After a stretch of work with no break, a cue to walk for two minutes, at the next natural stopping point. Twice at most in a stretch.",
-          "default": true
-        },
-        "stand-after": {
-          "type": "integer",
-          "minimum": 15,
-          "maximum": 120,
-          "x-stoic-integer-spelling": "no fraction or exponent",
-          "x-stoic-clamp": true,
-          "description": "Minutes of unbroken work before the walk is due. The research supports thirty: two minutes of walking every twenty to thirty minutes.",
-          "default": 30,
-          "x-stoic-unit": "min"
+          "description": "After thirty minutes of work with no break, a cue to walk for two minutes, at the next natural stopping point. Twice at most in a stretch. Off until you turn it on.",
+          "default": false
         }
       },
       "additionalProperties": false,
       "description": "The coach: rare, evidence-backed suggestions drawn from the observations.",
       "default": {
         "enabled": true,
-        "stand": true,
-        "stand-after": 30
+        "stand": false
       }
     },
     "keys": {
@@ -663,25 +568,6 @@
       "description": "lode + letter chains → apps. Values: app name or <browser>:<profile name>.",
       "default": {}
     },
-    "appearance": {
-      "type": [
-        "object",
-        "null"
-      ],
-      "title": "Appearance",
-      "properties": {
-        "eye-comfort": {
-          "type": "boolean",
-          "description": "Lodestar adjusts its own surfaces through the day to be easier on your eyes: dimmer and softer after sunset, dimmer still late at night, and quieter when you're not using them. What you copy and view is never changed.",
-          "default": true
-        }
-      },
-      "additionalProperties": false,
-      "description": "How Lodestar looks. Never what it asks of you.",
-      "default": {
-        "eye-comfort": true
-      }
-    },
     "draft": {
       "type": [
         "object",
@@ -708,11 +594,12 @@
           "enum": [
             "",
             "apple",
+            "small",
             "standard",
             "full",
             "max"
           ],
-          "description": "The models that hear what you said again and take out the words you take back: apple (Apple's recognizer only), standard (Parakeet and Gemma 4 E2B, 16 GB Macs and up), full (Qwen3-ASR and Gemma 4 E2B, 24 GB and up), max (Qwen3-ASR and Qwen3.6 35B, 64 GB and up). Empty picks the one this Mac suits and fetches it the first time you dictate.",
+          "description": "Leave empty: the draft sizes its models by this Mac's memory and fetches them once you accept them after your first take. Every setup but apple hears live with Nemotron in place of Apple's recognizer once it is here. A name forces one setup, for measuring: apple (Apple's recognizer only), small (Parakeet), standard (Parakeet, Qwen3-ASR 0.6B behind it and Gemma 4 E2B, 16 GB and up), full (Parakeet, Qwen3-ASR 1.7B and Gemma 4 E2B, 24 GB and up), max (Parakeet, Qwen3-ASR 1.7B and Qwen3.6 35B, 64 GB and up).",
           "default": ""
         },
         "words": {
@@ -787,6 +674,40 @@
       "description": "About you, for the health record. Local, optional, never sent.",
       "default": {
         "keyboards": {}
+      }
+    },
+    "lock": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "title": "Lock",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Auto-lock: lock the Mac when a security key in keys is unplugged.",
+          "default": false
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "description": "The name it is listed by in Settings, Input, Security keys."
+          },
+          "x-stoic-lossy": true,
+          "x-stoic-transform": {
+            "name": "lossy dictionary",
+            "description": "an object whose invalid entries are dropped"
+          },
+          "description": "Security key → name. With auto-lock on, unplugging a key listed here locks the Mac: a key by the token id macOS gives it (driver:instance, as com.apple.pivtoken:7E68…).",
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "description": "Locking the Mac.",
+      "default": {
+        "enabled": false,
+        "keys": {}
       }
     },
     "mice": {
