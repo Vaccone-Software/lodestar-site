@@ -119,11 +119,11 @@ describe("a key", () => {
     expect(legend("M")).toBe("m");
     expect(legend("⇧W")).toBe("⇧W");
     expect(legend("⌘K")).toBe("⌘K");
-    expect(legend("lode")).toBe("lode");
+    expect(legend("star")).toBe("star");
   });
 
   test("a legend stands on its band", () => {
-    expect(band("lode")).toBe("x");
+    expect(band("space")).toBe("x");
     expect(band("a")).toBe("x");
     expect(band("⇧⌘V")).toBe("");
     expect(band("'")).toBe("punct");

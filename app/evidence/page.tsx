@@ -46,13 +46,13 @@ const results: Result[] = [
     measurement:
       "A power law of practice fitted to each of 15 chains (98.4% of gestures) gives a mean exponent of −0.020 and a median R² of 0.0025: flat. The one accepted shortening on August 23 moved the median gesture from 152.8 ms to 97.0 ms (p = 0.0005), and no individual chain improved. A newly created bare letter ran 76 ms in its first 189 uses, faster than a chain with 3,798.",
     method:
-      "Time from lode down to the last key, per chain, over the fourteen days; the shortening compared as before and after with a two-sample test.",
+      "Time from star down to the last key, per chain, over the fourteen days; the shortening compared as before and after with a two-sample test.",
     reading:
       "Fluency is encoded, not practised. This is why the coach offers single letters first and why it will offer to flatten a chain that keeps stumbling.",
   },
   {
     n: "03",
-    claim: "A bare letter under lode misfires at zero. A chain does not.",
+    claim: "A single letter under star misfires at zero. A chain does not.",
     measurement:
       "Failure to complete the intended gesture: 0.00% for bare letters, 7.9% for chains under b, 11.2% under e, 41.1% under v (n = 124).",
     method:
@@ -66,7 +66,7 @@ const results: Result[] = [
     measurement:
       "Timed only on the first keypress, the same letter b took 73.4 ms when the chain was bx, 141.9 ms for bd, and 173.1 ms for bg.",
     method:
-      "First-key latency from lode down, grouped by the chain that followed.",
+      "First-key latency from star down, grouped by the chain that followed.",
     reading:
       "The suffix decides the speed of the prefix. Gestures are motor programs, not sequences of decisions, once they are learned.",
   },
@@ -109,7 +109,7 @@ const results: Result[] = [
     measurement:
       "Before the chord, a beside arrangement took 2.1 s median from the first summon to the split standing. On the chord's first day, the whole phrase took 757 ms median, and joins fell from about 1 s to under 200 ms within twenty minutes of use.",
     method:
-      "Event timestamps from lode down to the layout settling, matched to the graph chains within 1.5 s; screen-locked intervals excluded.",
+      "Event timestamps from star down to the layout settling, matched to the chains within 1.5 s; screen-locked intervals excluded.",
     reading:
       "Eliminating a navigation beats accelerating one, which is the whole case for layouts as destinations.",
   },

@@ -56,12 +56,15 @@ const writeStill = (): Line[] => {
   ];
 };
 
-/** A word is caught as it ends, the fix is offered on lode ⇥, and the word
-    is put right where you were writing. */
+/** A word is caught as it ends, the fix is offered on star ⇥, the letter
+    it wears is pressed, and the word is put right where you were writing. */
 export function WriteDoor({ active, rows }: DoorProps) {
   const [shown, setShown] = useState<Line[]>(writeStill);
   const [offer, setOffer] = useState<string | null>(lines[1].right);
   const [keys, setKeys] = useState<[boolean, boolean]>([false, false]);
+  // Star ⇥ has been pressed, so the fix wears its letter.
+  const [lettered, setLettered] = useState(false);
+  const [taken, setTaken] = useState(false);
   const [at, setAt] = useState({ left: 0, top: 0 });
   const body = useRef<HTMLDivElement>(null);
   const under = useRef<HTMLSpanElement>(null);
@@ -74,6 +77,8 @@ export function WriteDoor({ active, rows }: DoorProps) {
     setShown(writeStill());
     setOffer(lines[1].right);
     setKeys([false, false]);
+    setLettered(false);
+    setTaken(false);
   }, [active]);
 
   // The offer stands just under the word it puts right. Measured in layout
@@ -103,7 +108,11 @@ export function WriteDoor({ active, rows }: DoorProps) {
       press((d) => setKeys(([a]) => [a, d]), wait),
       press((d) => rows.hold("write-2", d), wait),
     ]);
+    setLettered(true);
+    await wait(450);
+    await press(setTaken, wait);
     setOffer(null);
+    setLettered(false);
   };
 
   useScript(async (wait) => {
@@ -180,8 +189,14 @@ export function WriteDoor({ active, rows }: DoorProps) {
           >
             <span className={styles.offerWord}>{offer}</span>
             <span className="inline-flex gap-1">
-              <Key down={keys[0]}>lode</Key>
-              <Key down={keys[1]}>⇥</Key>
+              {lettered ? (
+                <Key down={taken}>a</Key>
+              ) : (
+                <>
+                  <Key down={keys[0]}>star</Key>
+                  <Key down={keys[1]}>⇥</Key>
+                </>
+              )}
             </span>
           </div>
         ) : null}
@@ -205,7 +220,7 @@ const widths = [
   [58, 70, 82, 40, 66, 48, 74, 62],
 ];
 
-/** lode and a letter: that app comes to the front and fills the display. */
+/** star and a letter: that app comes to the front and fills the display. */
 export function SwitchDoor({ active, rows }: DoorProps) {
   const [order, setOrder] = useState(["m", "f", "s", "n"]);
   const [front, setFront] = useState<string | null>(null);
@@ -275,7 +290,8 @@ const clips = [
   { value: "North door", note: "Messages" },
   { value: "1761300000", note: "Six hours ago" },
 ];
-const letters = ["a", "s", "d", "f"];
+// The newest copy is on J, under the right index finger, as in the app.
+const letters = ["j", "k", "l", ";"];
 
 /** Every copy is kept under a letter; ⇧⌘V and the letter paste it. */
 export function KeepDoor({ active, rows }: DoorProps) {

@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { StarSheet } from "@/components/Star";
 import "./globals.css";
 
 // Self-hosted at build, with metric-matched fallbacks, so the page never
@@ -77,6 +78,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <StarSheet />
         {children}
         <Analytics />
       </body>

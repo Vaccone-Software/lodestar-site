@@ -29,16 +29,16 @@ const gestures: Record<
   { name: string; legend: string }[]
 > = {
   write: [
-    { name: "write-1", legend: "lode" },
+    { name: "write-1", legend: "star" },
     { name: "write-2", legend: "⇥" },
   ],
   switch: [
-    { name: "switch-1", legend: "lode" },
+    { name: "switch-1", legend: "star" },
     { name: "switch-2", legend: "letter" },
   ],
   keep: [{ name: "keep-1", legend: "⇧⌘V" }],
   speak: [
-    { name: "speak-1", legend: "lode" },
+    { name: "speak-1", legend: "star" },
     { name: "speak-2", legend: "." },
   ],
 };

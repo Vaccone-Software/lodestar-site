@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Key from "@/components/Key";
+import Star from "@/components/Star";
 
 // Drawn demonstrations. One stage — a display, windows, a row of keys —
 // and one script per destination, so each section shows the behaviour it
@@ -223,19 +224,19 @@ export function Label({
   );
 }
 
-/** The keys lit for lode plus the key it is waiting on. */
-export function lodeLit(held: boolean, key: string | null): string[] {
-  return [...(held ? ["lode"] : []), ...(key ? [key] : [])];
+/** The keys lit for star plus the key it is waiting on. */
+export function starLit(held: boolean, key: string | null): string[] {
+  return [...(held ? ["star"] : []), ...(key ? [key] : [])];
 }
 
 // ------------------------------------------------------------- keyboard
 
 // The keyboard under the hero, drawn once: the one fact no caption can
-// carry is that lode is the right command key, so the key wears its name.
+// carry is that star is the right command key, so the key wears the mark.
 // [label, width, id]. Doubled keys carry a side in their id, so a chord
 // can light the shift on the opposite hand from the letter, the way a
 // typist actually strikes it, and ⌘ is always the left one: the right ⌘
-// is lode.
+// is star.
 type KeyDef = [string, number, string?];
 const keyboardRows: KeyDef[][] = [
   [
@@ -306,7 +307,7 @@ const keyboardRows: KeyDef[][] = [
     ["⌥", 1, "⌥L"],
     ["⌘", 1.25, "⌘L"],
     ["", 5.6, "space"],
-    ["lode", 1.25],
+    ["star", 1.25],
     ["⌥", 1, "⌥R"],
     ["◀", 1],
     ["▲▼", 1, "arrows"],
@@ -354,7 +355,7 @@ export function Keyboard({ lit }: { lit: string[] }) {
                 </div>
               );
             }
-            const isLode = label === "lode";
+            const isStar = label === "star";
             const on = id
               ? set.has(id.toLowerCase())
               : set.has(label.toLowerCase()) && label !== "";
@@ -363,14 +364,16 @@ export function Keyboard({ lit }: { lit: string[] }) {
                 key={`${r}-${i}`}
                 className={`flex h-[clamp(14px,2.4vw,22px)] items-center justify-center rounded-[4px] text-[clamp(6px,0.9vw,9px)] leading-none font-semibold ${
                   on
-                    ? "bg-accent text-[#1e1814] shadow-[0_2px_0_#a93608]"
-                    : isLode
-                      ? "bg-[#2b2622] text-[#f1ebe2] shadow-[0_2px_0_#0b0907]"
+                    ? isStar
+                      ? "bg-[#f1e8df] shadow-[0_2px_0_#ada093]"
+                      : "bg-accent text-[#1e1814] shadow-[0_2px_0_#a93608]"
+                    : isStar
+                      ? "bg-[#2b2622] shadow-[0_2px_0_#0b0907]"
                       : "bg-[#211d19] text-[#8c8277] shadow-[0_2px_0_#0b0907]"
                 }`}
                 style={{ flex: `${w} ${w} 0%` }}
               >
-                {label}
+                {isStar ? <Star size="clamp(9px,1.5vw,14px)" /> : label}
               </div>
             );
           })}
@@ -533,7 +536,7 @@ const appStill: AppFrame = {
   caption: "m is always Mail",
 };
 const appScript: Step<AppFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [800, { key: "M" }],
   [180, { focus: "mail", caption: "m is always Mail" }],
   [420, { held: false, key: null }],
@@ -555,7 +558,7 @@ export function SceneApp() {
   return (
     <div ref={ref} className="select-none">
       <Display title={nameOf(f.focus)}>{pile(f.focus)}</Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
@@ -581,7 +584,7 @@ const pageStill: PageFrame = {
   caption: "Open in your work profile, without choosing",
 };
 const pageScript: Step<PageFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "⏎" }],
   [
     200,
@@ -629,12 +632,12 @@ export function ScenePage() {
         </Win>
         <AskBar text={f.ask} hint="docs" profile="Work" />
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
 
-// A button: every pressable thing wears a letter.
+// A button: what can be clicked wears a letter, and the letter clicks it.
 type HintFrame = {
   held: boolean;
   key: string | null;
@@ -647,15 +650,15 @@ const hintRest: HintFrame = {
   key: null,
   labels: false,
   pressed: null,
-  caption: "A window with things to press",
+  caption: "A window with things to click",
 };
 const hintStill: HintFrame = {
   ...hintRest,
   labels: true,
-  caption: "Every button, link, and field wears a letter",
+  caption: "What you can click wears a letter",
 };
 const hintScript: Step<HintFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: ";" }],
   [
     150,
@@ -663,16 +666,16 @@ const hintScript: Step<HintFrame>[] = [
       held: false,
       key: null,
       labels: true,
-      caption: "Every button, link, and field wears a letter",
+      caption: "What you can click wears a letter",
     },
   ],
-  [1800, { key: "D", caption: "Press its letter" }],
+  [1800, { key: "D", caption: "Press the letter" }],
   [
     150,
     {
       labels: false,
       pressed: "D",
-      caption: "Pressed, without finding it with the mouse",
+      caption: "Clicked, without reaching for the mouse",
     },
   ],
   [400, { key: null }],
@@ -706,14 +709,17 @@ export function SceneButton() {
                   />
                 ))}
               </div>
-              <div className="mt-[12px] space-y-[9px]">
+              <div className="mt-[14px] space-y-[11px]">
                 {links.map(([k, w]) => (
-                  <div key={k} className="flex items-center gap-[6px]">
+                  <div key={k} className="relative flex items-center gap-[6px]">
                     <div className="h-[7px] w-[7px] rounded-full bg-[#332c27]" />
                     <div
                       className="h-[3px] rounded-full bg-[#524840]"
                       style={{ width: w }}
                     />
+                    <Label show={f.labels} className="-top-[2px] left-[10px]">
+                      {k}
+                    </Label>
                   </div>
                 ))}
                 <div className="h-[3px] w-[70%] rounded-full bg-[#3a332d]" />
@@ -730,26 +736,17 @@ export function SceneButton() {
                   {k}
                 </Label>
               ))}
-              {links.map(([k], i) => (
-                <Label
-                  key={k}
-                  show={f.labels}
-                  className="left-[20px]"
-                  style={{ top: `${30 + i * 12}px` }}
-                >
-                  {k}
-                </Label>
-              ))}
             </div>
           </div>
         </Win>
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
 
-// Text on screen: type what you see, mark the start and the end.
+// Text on screen: type where it starts, type where it ends, and return
+// takes the best match each time.
 type TextFrame = {
   held: boolean;
   key: string | null;
@@ -767,10 +764,10 @@ const textRest: TextFrame = {
 const textStill: TextFrame = {
   ...textRest,
   stage: "done",
-  caption: "Highlighted, and ready to copy",
+  caption: "Copied, everything between",
 };
 const textScript: Step<TextFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "/" }],
   [
     150,
@@ -778,32 +775,47 @@ const textScript: Step<TextFrame>[] = [
       held: false,
       key: null,
       stage: "typing",
-      caption: "Type a few characters of what you see",
+      caption: "Type the first word you want",
     },
   ],
   [500, { query: "r", key: "r" }],
   [140, { query: "re", key: "e" }],
   [140, { query: "rev", key: "v" }],
   [300, { key: null }],
-  [700, { key: "A", caption: "⇧ A marks where it starts" }],
+  [700, { key: "⏎", caption: "Return starts there" }],
   [200, { key: null, stage: "start" }],
-  [900, { query: "" }],
+  [900, { query: "", caption: "Type the last word you want" }],
   [500, { query: "l", key: "l" }],
   [140, { query: "li", key: "i" }],
   [140, { query: "lis", key: "s" }],
   [300, { key: null }],
-  [700, { key: "S", caption: "⇧ S marks where it ends" }],
+  [700, { key: "⏎", caption: "Return copies everything between" }],
   [200, { key: null, stage: "end" }],
-  [500, { stage: "done", caption: "Highlighted, and ready to copy" }],
+  [500, { stage: "done", caption: "Copied, everything between" }],
   [3400, { ...textRest }],
 ];
+const chosenWord = "bg-[#f1e8df] text-[#1e1814]";
+/** The best match for what is typed: underlined, wearing the return key. */
+function Match({ show }: { show: boolean }) {
+  return (
+    <>
+      <span
+        className="absolute right-0 -bottom-[1px] left-0 h-[1.5px] rounded-full bg-[#f1ebe2]"
+        style={{ opacity: show ? 0.9 : 0 }}
+      />
+      <Label show={show} lit className="-top-[9px] -left-[2px]">
+        ⏎
+      </Label>
+    </>
+  );
+}
 export function SceneText() {
   const { ref, active } = useInView();
   const f = useScript(textRest, textStill, textScript, active);
   const marking =
     f.stage === "typing" || f.stage === "start" || f.stage === "end";
   const selected = f.stage === "end" || f.stage === "done";
-  const sel = selected ? "bg-[#f1e8df] text-[#1e1814]" : "";
+  const sel = selected ? chosenWord : "";
   return (
     <div ref={ref} className="select-none">
       <Display title="Notes">
@@ -815,42 +827,29 @@ export function SceneText() {
               <p>
                 Bring the{" "}
                 <span className="relative">
-                  <span className={sel}>revised</span>
-                  <Label
+                  <span className={f.stage === "start" ? chosenWord : sel}>
+                    revised
+                  </span>
+                  <Match
                     show={
                       f.stage === "typing" &&
                       f.query !== "" &&
                       "revised".startsWith(f.query)
                     }
-                    lit={f.key === "A"}
-                    className="-top-[9px] -left-[2px]"
-                  >
-                    A
-                  </Label>
-                  <Label
-                    show={f.stage === "start" || f.stage === "end"}
-                    lit
-                    className="-top-[9px] -left-[2px]"
-                  >
-                    A
-                  </Label>
+                  />
                 </span>
                 <span className={sel}> budget and the vendor</span>
               </p>
               <p>
                 <span className="relative">
                   <span className={sel}>list</span>
-                  <Label
+                  <Match
                     show={
                       f.stage === "start" &&
                       f.query !== "" &&
                       "list".startsWith(f.query)
                     }
-                    lit={f.key === "S"}
-                    className="-top-[9px] -left-[2px]"
-                  >
-                    S
-                  </Label>
+                  />
                 </span>
                 , the contract renews on the first.
               </p>
@@ -867,12 +866,7 @@ export function SceneText() {
           </div>
         </Win>
       </Display>
-      <Foot
-        lit={
-          f.key === "A" || f.key === "S" ? ["⇧", f.key] : lodeLit(f.held, f.key)
-        }
-        caption={f.caption}
-      />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
@@ -893,23 +887,28 @@ const clipRest: ClipFrame = {
 const clipStill: ClipFrame = {
   ...clipRest,
   strip: true,
-  caption: "Every clip, in the same place every time",
+  caption: "Your latest copies, the newest on j",
 };
 const clipScript: Step<ClipFrame>[] = [
   [1400, { key: "⇧⌘V", caption: "" }],
-  [180, { strip: true, caption: "Every clip, in the same place every time" }],
+  [180, { strip: true, caption: "Your latest copies, the newest on j" }],
   [400, { key: null }],
-  [1800, { key: "S", caption: "A letter pastes it" }],
+  [1800, { key: "K", caption: "A letter pastes it" }],
   [180, { strip: false, pasted: true, caption: "Pasted where the cursor was" }],
   [400, { key: null }],
   [3000, { ...clipRest }],
 ];
+// In the order they stand, each over the key that pastes it: the newest on J
+// under the right index finger, and larger, the older ones out from there.
 const cards: [string, string][] = [
-  ["A", "swift build -c release"],
-  ["S", "hello@example.com"],
-  ["D", "The launch review moves to Thursday"],
-  ["F", "A8F2CD34EF"],
-  ["G", "lodestar.vaccone.software"],
+  ["A", "Invoice 2209"],
+  ["S", "12 ft"],
+  ["D", "#FF4F00"],
+  ["F", "lodestar.vaccone.software"],
+  ["J", "swift build -c release"],
+  ["K", "hello@example.com"],
+  ["L", "The launch review moves to Thursday"],
+  [";", "A8F2CD34EF"],
 ];
 export function SceneClipboard() {
   const { ref, active } = useInView();
@@ -933,13 +932,15 @@ export function SceneClipboard() {
           </div>
         </Win>
         <div
-          className="absolute inset-x-[3%] bottom-[4%] z-30 grid grid-cols-5 gap-[6px]"
+          className="absolute inset-x-[2%] bottom-[4%] z-30 flex items-end gap-[5px]"
           style={{ opacity: f.strip ? 1 : 0 }}
         >
           {cards.map(([k, text]) => (
             <div
               key={k}
-              className={`rounded-[6px] p-[6px] text-[7.5px] leading-snug ${
+              className={`min-w-0 rounded-[6px] p-[6px] text-[7.5px] leading-snug ${
+                k === "J" ? "min-h-[58px] flex-[1.5]" : "min-h-[46px] flex-1"
+              } ${/[ASDF]/.test(k) ? "max-sm:hidden" : ""} ${
                 f.key === k
                   ? "bg-[#f1e8df] text-[#1e1814] shadow-[0_2px_0_#ada093]"
                   : "bg-[#2b2622] text-[#cfc6ba] shadow-[0_2px_0_#110e0c,inset_0_1px_0_rgba(241,235,226,0.08)]"
@@ -948,7 +949,7 @@ export function SceneClipboard() {
               <div className="mb-[4px] text-[8px] font-semibold">
                 {k.toLowerCase()}
               </div>
-              <div className="line-clamp-2">{text}</div>
+              <div className="line-clamp-2 break-words">{text}</div>
             </div>
           ))}
         </div>
@@ -961,69 +962,33 @@ export function SceneClipboard() {
   );
 }
 
-// What you say: the draft takes dictation, one word early in the sentence
-// comes out wrong, and the correction is made without leaving the keys:
-// esc, F b flies back to the word with every reachable letter lit, c w
-// changes it, and ⏎ places the sentence.
-const heard = [
-  "Thanks,",
-  "the",
-  "revised",
-  "bucket",
-  "is",
-  "attached.",
-  "Call",
-  "me",
-  "if",
-  "anything",
-  "looks",
-  "off.",
-];
-const heardText = heard.join(" ");
-const wrong = "bucket";
-const right = "budget";
+// What you say: the draft takes dictation, one word near the end comes out
+// wrong, and it is put right the way any text field on a Mac is: ⌥← steps
+// back a word, ⌥⌫ deletes the one before, and the right word is typed.
+const heardText = "Hi Dana, can you bring the revised bucket tomorrow?";
+const heard = heardText.split(" ");
+const wrong = "bucket ";
+const right = "budget ";
 const wrongAt = heardText.indexOf(wrong);
-const fixedText = heardText.replace(wrong, right);
+const before = heardText.slice(0, wrongAt);
+const after = heardText.slice(wrongAt + wrong.length);
 
-/** The draft's find rule: with F pending, the first instance of each
-    character reachable backward from the cursor lights. */
-export function findLights(text: string, cursor: number): Set<number> {
-  const seen = new Set<string>();
-  const lit = new Set<number>();
-  for (let i = cursor - 1; i >= 0; i--) {
-    const c = text[i];
-    if (!/[a-z]/i.test(c) || seen.has(c)) continue;
-    seen.add(c);
-    lit.add(i);
-  }
-  return lit;
-}
-
-type SayStage =
-  | "rest"
-  | "dictating"
-  | "normal"
-  | "find"
-  | "jumped"
-  | "changed"
-  | "typed"
-  | "pasted";
+type SayStage = "rest" | "dictating" | "moved" | "fixing" | "pasted";
 type SayFrame = {
-  keys: [string, boolean][];
+  keys: string[];
   draft: boolean;
   words: number;
   stage: SayStage;
   typed: string;
   caption: string;
 };
-const noKeys: [string, boolean][] = [];
 const sayRest: SayFrame = {
-  keys: noKeys,
+  keys: [],
   draft: false,
   words: 0,
   stage: "rest",
   typed: "",
-  caption: "A reply to write",
+  caption: "A message to write",
 };
 const sayStill: SayFrame = {
   ...sayRest,
@@ -1035,31 +1000,20 @@ const sayStill: SayFrame = {
 const typing: Step<SayFrame>[] = right.split("").map((c, i): Step<SayFrame> => [
   i === 0 ? 700 : 140,
   {
-    keys: [[c, true]],
+    keys: [c === " " ? "space" : c],
     typed: right.slice(0, i + 1),
     ...(i === right.length - 1
-      ? {
-          stage: "typed" as SayStage,
-          caption: "Typed, into the same sentence",
-        }
+      ? { caption: "Typed, into the same sentence" }
       : {}),
   },
 ]);
 const sayScript: Step<SayFrame>[] = [
-  [1200, { keys: [["lode", true]], caption: "Hold lode" }],
-  [
-    700,
-    {
-      keys: [
-        ["lode", true],
-        [".", true],
-      ],
-    },
-  ],
+  [1200, { keys: ["star"], caption: "Hold star" }],
+  [700, { keys: ["star", "."] }],
   [
     150,
     {
-      keys: noKeys,
+      keys: [],
       draft: true,
       stage: "dictating",
       caption: "Speak. The words appear as you say them",
@@ -1069,48 +1023,28 @@ const sayScript: Step<SayFrame>[] = [
     i === 0 ? 500 : 230,
     { words: i + 1 },
   ]),
-  [900, { caption: "One word, near the start, came out wrong" }],
+  [900, { caption: "One word came out wrong" }],
   [
     1200,
-    {
-      keys: [["esc", true]],
-      stage: "normal",
-      caption: "esc. The draft becomes an editor",
-    },
+    { keys: ["⌥", "◀"], stage: "moved", caption: "⌥← steps back one word" },
   ],
-  [350, { keys: noKeys }],
+  [400, { keys: [] }],
   [
     900,
     {
-      keys: [
-        ["⇧", true],
-        ["f", true],
-      ],
-      stage: "find",
-      caption: "F. Every letter you can jump back to lights up",
+      keys: ["⌥", "⌫"],
+      stage: "fixing",
+      caption: "⌥⌫ deletes the word before it",
     },
   ],
-  [400, { keys: noKeys }],
-  [
-    1300,
-    {
-      keys: [["b", true]],
-      stage: "jumped",
-      caption: "b. The cursor flies back to the word",
-    },
-  ],
-  [350, { keys: noKeys }],
-  [900, { keys: [["c", true]], caption: "c, then w. Change the word" }],
-  [350, { keys: noKeys }],
-  [300, { keys: [["w", true]], stage: "changed" }],
-  [350, { keys: noKeys }],
+  [400, { keys: [] }],
   ...typing,
-  [300, { keys: noKeys }],
-  [1000, { keys: [["⏎", true]] }],
+  [300, { keys: [] }],
+  [1000, { keys: ["⏎"] }],
   [
     150,
     {
-      keys: noKeys,
+      keys: [],
       draft: false,
       stage: "pasted",
       caption: "Placed where your cursor was",
@@ -1119,51 +1053,39 @@ const sayScript: Step<SayFrame>[] = [
   [3400, { ...sayRest }],
 ];
 
+/** The cursor in one of Lodestar's own fields. */
+export function Caret() {
+  return (
+    <span className="bg-accent inline-block h-[1em] w-[2px] translate-y-[1px]" />
+  );
+}
+
 export function SceneSpeech() {
   const { ref, active } = useInView();
   const f = useScript(sayRest, sayStill, sayScript, active);
   const st = f.stage;
-  const lights =
-    st === "find" ? findLights(heardText, heardText.length) : new Set<number>();
-  // What the draft shows, as characters, so single letters can light.
-  let shown = "";
-  if (st === "dictating") shown = heard.slice(0, f.words).join(" ");
-  else if (st === "normal" || st === "find" || st === "jumped")
-    shown = heardText;
-  else if (st === "changed" || st === "typed")
-    shown =
-      heardText.slice(0, wrongAt) +
-      f.typed +
-      heardText.slice(wrongAt + wrong.length);
-  const insertAt =
-    st === "changed" || st === "typed"
-      ? wrongAt + f.typed.length
-      : shown.length;
-  const block =
-    st === "normal" || st === "find"
-      ? shown.length - 1
-      : st === "jumped"
-        ? wrongAt
-        : -1;
-  const caret = (
-    <span
-      key="caret"
-      className="bg-accent inline-block h-[1em] w-[2px] translate-y-[1px]"
-    />
-  );
+  // What the draft shows, either side of its cursor.
+  const [left, rest] =
+    st === "dictating"
+      ? [heard.slice(0, f.words).join(" "), ""]
+      : st === "moved"
+        ? [before + wrong, after]
+        : [before + f.typed, after];
   return (
     <div ref={ref} className="select-none">
-      <Display title="Mail">
-        <Win name="Mail" tone="#c9c9d1" style={full}>
+      <Display title="Messages">
+        <Win name="Messages" tone="#c9c9d1" style={full}>
           <div className="flex h-[calc(100%-16px)]">
             <Sidebar tone="#c9c9d1" />
             <div className="flex-1 p-[10px] text-[9.5px] leading-[1.9] text-[#cfc6ba]">
-              <p>Hi Dana,</p>
+              <p className="text-[#8c8277]">To: Dana</p>
               <p>
                 <span className="text-[#f1ebe2]">
-                  {st === "pasted" ? fixedText : ""}
+                  {st === "pasted" ? before + right + after : ""}
                 </span>
-                <span className="bg-accent ml-[1px] inline-block h-[1em] w-[2px] translate-y-[1px]" />
+                <span className="ml-[1px]">
+                  <Caret />
+                </span>
               </p>
             </div>
           </div>
@@ -1172,52 +1094,21 @@ export function SceneSpeech() {
           show={f.draft}
           className="inset-x-[6%] bottom-[5%] px-[3%] py-[2.4%] text-[10px]"
         >
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2">
-              <span
-                className={`inline-block h-[6px] w-[6px] rounded-full ${st === "dictating" ? "bg-accent" : "bg-[#3d3630]"}`}
-              />
-              <span className="text-[#8c8277]">draft</span>
-            </span>
-            <span className="text-[8px] text-[#8c8277]">
-              {st === "dictating"
-                ? "listening"
-                : st === "changed" || st === "typed"
-                  ? "insert"
-                  : "normal"}
-            </span>
+          <div className="flex items-center gap-2">
+            <span className="bg-accent inline-block h-[6px] w-[6px] rounded-full" />
+            <span className="text-[#8c8277]">Listening</span>
           </div>
           <p className="mt-[1.5%] min-h-[2.6em] font-mono leading-[1.6] text-[#f1ebe2]">
-            {shown.split("").flatMap((c, i) => {
-              const node = (
-                <span
-                  key={i}
-                  className={
-                    i === block
-                      ? "bg-[#f1ebe2] text-[#1e1814]"
-                      : lights.has(i)
-                        ? "text-accent font-medium"
-                        : ""
-                  }
-                >
-                  {c}
-                </span>
-              );
-              return block < 0 && i === insertAt ? [caret, node] : [node];
-            })}
-            {block < 0 && insertAt >= shown.length ? caret : null}
+            {left}
+            <Caret />
+            {rest}
           </p>
           <div className="mt-[1.5%] text-[8px] text-[#8c8277]">
-            {st === "dictating"
-              ? "⏎ paste · ⇧⏎ new line · esc edit"
-              : "⏎ paste · esc close"}
+            ⏎ paste · ⇧⏎ new line · esc close
           </div>
         </Glass>
       </Display>
-      <Foot
-        lit={f.keys.filter(([, on]) => on).map(([k]) => k)}
-        caption={f.caption}
-      />
+      <Foot lit={f.keys} caption={f.caption} />
     </div>
   );
 }
@@ -1238,22 +1129,19 @@ const coachRest: CoachFrame = {
 const coachStill: CoachFrame = {
   ...coachRest,
   chip: "offer",
-  caption: "One offer, with its evidence and its price",
+  caption: "One suggestion, with the reason for it",
 };
 const coachScript: Step<CoachFrame>[] = [
-  [
-    1600,
-    { chip: "offer", caption: "One offer, with its evidence and its price" },
-  ],
-  [3200, { held: true, caption: "Tap lode twice to take it" }],
+  [1600, { chip: "offer", caption: "One suggestion, with the reason for it" }],
+  [3200, { held: true, caption: "Tap star twice to take it" }],
   [220, { held: false }],
-  [180, { key: "lode" }],
+  [180, { key: "star" }],
   [
     220,
     {
       key: null,
       chip: "bound",
-      caption: "m is Mail. The launcher will say so until your hand knows",
+      caption: "m is Mail from now on",
     },
   ],
   [3400, { chip: "none" }],
@@ -1279,31 +1167,32 @@ export function SceneCoach() {
                 </span>
                 <span className="mx-[6px] text-[#a99f92]">→</span>Mail
               </span>
-              <span className="text-[#f1ebe2]">bound</span>
+              <span className="text-[#f1ebe2]">Saved</span>
             </div>
           ) : (
             <>
               <div className="flex items-center justify-between">
                 <span className="text-[#f1ebe2]">
                   <span className="text-[#8c8277]">coach </span>
-                  lode m <span className="text-[#a99f92]">→</span> Mail
+                  <Star size="11px" className="align-[-1.5px]" /> m{" "}
+                  <span className="text-[#a99f92]">→</span> Mail
                 </span>
                 <span
-                  className={`px-[6px] ${f.held ? "bg-accent rounded-[4px] px-[5px] py-[1px] font-semibold text-[#1e1814] shadow-[0_1.5px_0_#a93608]" : "rounded-[4px] bg-[#2b2622] px-[5px] py-[1px] font-semibold text-[#f1ebe2] shadow-[0_1.5px_0_#110e0c]"}`}
+                  className={`px-[6px] ${f.held ? "rounded-[4px] bg-[#f1e8df] px-[5px] py-[1px] shadow-[0_1.5px_0_#ada093]" : "rounded-[4px] bg-[#2b2622] px-[5px] py-[1px] font-semibold text-[#f1ebe2] shadow-[0_1.5px_0_#110e0c]"}`}
                 >
-                  lode lode
+                  <Star size="10px" /> <Star size="10px" />
                 </span>
               </div>
               <div className="mt-[1.6%] text-[8.5px] text-[#a99f92]">
                 you searched for it 31 times across 6 weeks · about 40 seconds a
-                week · tap lode twice to bind it · lode ⌫ not this one
+                week
               </div>
             </>
           )}
         </Glass>
       </Display>
       <Foot
-        lit={f.held || f.key === "lode" ? ["lode"] : []}
+        lit={f.held || f.key === "star" ? ["star"] : []}
         caption={f.caption}
       />
     </div>
@@ -1332,7 +1221,7 @@ const editStill: EditFrame = {
   caption: "A line under what reads wrong, in any app",
 };
 const editScript: Step<EditFrame>[] = [
-  [1800, { held: true, caption: "Hold lode" }],
+  [1800, { held: true, caption: "Hold star" }],
   [700, { key: "⇥" }],
   [
     160,
@@ -1430,7 +1319,7 @@ export function SceneEditor() {
           </div>
         </Win>
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }

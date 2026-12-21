@@ -22,10 +22,10 @@ const label = "text-dim text-[13px] font-semibold";
 const link =
   "text-ink decoration-ink/40 hover:decoration-ink underline underline-offset-4";
 const email = "privacy@vaccone.software";
-const updated = "12 November 2026";
+const updated = "21 December 2026";
 
 const kept = [
-  "Your settings, saved breaths and parked windows",
+  "Your settings, saved layouts and parked windows",
   "Your clipboard history, including text read from copied images",
   "The logbook of how you move between apps and windows, which the coach learns from",
   "The health record: keystroke timing, pointer movement, voice features when you dictate and your daily rhythm. It never records which keys you press, and never any audio",
@@ -42,8 +42,8 @@ const leaves: { name: string; line: string }[] = [
     line: "Once a day, after you first use Lodestar, it tells this site that a Mac used it. It sends the Lodestar version, the update channel and roughly how long ago Lodestar was installed, and nothing else: no ID and nothing about what you did. The site adds to daily totals and does not keep your IP address. Turn it off in Settings under Daily count.",
   },
   {
-    name: "Models you turn on",
-    line: "When you turn on the editor or a dictation model and agree to the download, Lodestar fetches the model from Hugging Face.",
+    name: "Models you say yes to",
+    line: "When you say yes to the editor or to a dictation model, Lodestar fetches the model from Hugging Face. Nothing is downloaded before you agree.",
   },
   {
     name: "Feedback you send",

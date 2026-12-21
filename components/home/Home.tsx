@@ -164,14 +164,14 @@ function RowKeysOf({
     case "write":
       return (
         <span className="inline-flex gap-1">
-          {k("write-1", "lode")}
+          {k("write-1", "star")}
           {k("write-2", "⇥")}
         </span>
       );
     case "switch":
       return (
         <span className="inline-flex gap-1">
-          {k("switch-1", "lode")}
+          {k("switch-1", "star")}
           {k("switch-2", letter)}
         </span>
       );
@@ -180,7 +180,7 @@ function RowKeysOf({
     case "speak":
       return (
         <span className="inline-flex gap-1">
-          {k("speak-1", "lode")}
+          {k("speak-1", "star")}
           {k("speak-2", ".")}
         </span>
       );
@@ -483,7 +483,7 @@ export default function Home({
                 ))
               ) : (
                 <li className={styles.none}>
-                  Nothing by that name. Try breaths, meetings or the coach
+                  Nothing by that name. Try layouts, meetings or the coach
                 </li>
               )}
             </ul>
@@ -497,7 +497,7 @@ export default function Home({
                 <Key>esc</Key>
                 <span>clear</span>
               </span>
-              <span>Type breaths, meetings or the coach</span>
+              <span>Type layouts, meetings or the coach</span>
             </div>
           </section>
         </div>

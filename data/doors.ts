@@ -63,6 +63,10 @@ export const doors: Door[] = [
         a: "No. Every sentence is checked on your Mac and none of it is kept. Lodestar records only counts, such as how many marks you fixed in each app.",
       },
       {
+        q: "Does it start by itself?",
+        a: "It asks first. The editor reads nothing and downloads nothing until you say yes, and if you say no it stays off.",
+      },
+      {
         q: "Which apps does it work in?",
         a: "Mail, Slack, Notes, Messages and text fields on the web. Google Docs is not read yet, because it draws its own text and keeps it from other apps. Any app can be skipped in Settings.",
       },
@@ -89,8 +93,8 @@ export const doors: Door[] = [
       },
       {
         title: "Put it right",
-        line: "Rest the pointer on the line, or use the keys",
-        keys: ["lode", "⇥", "!A"],
+        line: "Rest the pointer on the line, or press the letter beside it",
+        keys: ["star", "⇥", "!A"],
       },
     ],
     never: [
@@ -99,7 +103,7 @@ export const doors: Door[] = [
       "Read a password field",
       "Send your writing anywhere to be checked",
     ],
-    detailTitle: "How closely it reads",
+    detailTitle: "Chosen for your Mac",
     detail: [
       { name: "Spelling", line: "Instant, on any Mac" },
       { name: "Minimal", line: "Apple’s model, with Apple Intelligence" },
@@ -117,8 +121,12 @@ export const doors: Door[] = [
     kind: "App switcher and launcher",
     questions: [
       {
-        q: "What is the lode key?",
-        a: "Right ⌘, unless you choose left ⌘ in Settings. Hold it and press a letter, or tap it and press the letter within a second.",
+        q: "What is the star key?",
+        a: "The right ⌘ key, drawn as Lodestar's star, or left ⌘ if you choose it in Settings. Hold it and press a letter, or tap it and press the letter within a second.",
+      },
+      {
+        q: "How do I learn the keys?",
+        a: "The first launch is a short opening, done with the real keys. After that, hold star by itself and the map shows your keyboard with what each key does.",
       },
       {
         q: "How is it different from ⌘Tab?",
@@ -139,17 +147,18 @@ export const doors: Door[] = [
     steps: [
       {
         title: "Open anything",
-        line: "Lode and space finds any app and opens it full screen",
-        keys: ["lode", "space"],
+        line: "Star and space finds any app and opens it full screen",
+        keys: ["star", "space"],
       },
       {
         title: "Give it a letter",
-        line: "Lodestar suggests letters for the apps you use most",
+        line: "Press star and a free letter, and choose the app it opens",
+        keys: ["star", "J"],
       },
       {
         title: "Press the letter",
         line: "The app comes forward, or opens if it is closed",
-        keys: ["lode", "!M"],
+        keys: ["star", "!M"],
       },
     ],
     never: [
@@ -162,19 +171,19 @@ export const doors: Door[] = [
       {
         name: "Side by side",
         line: "Two letters in one hold",
-        keys: ["lode", "G", "B"],
+        keys: ["star", "G", "B"],
       },
       {
         name: "By position",
         line: "Every window has a number",
-        keys: ["lode", "1…9"],
+        keys: ["star", "1…9"],
       },
       {
         name: "Layouts",
         line: "Save an arrangement, bring it back",
-        keys: ["lode", "'", "W"],
+        keys: ["star", "'", "W"],
       },
-      { name: "The map", line: "Every letter you have", keys: ["lode", "?"] },
+      { name: "The map", line: "Hold star and see every key", keys: ["star"] },
     ],
     description:
       "Switch to any app or window on your Mac with one key and a letter. A keyboard app switcher and launcher that opens apps full screen, with saved layouts.",
@@ -192,7 +201,7 @@ export const doors: Door[] = [
       },
       {
         q: "Where is my history kept, and how much?",
-        a: "Only on your Mac, readable only by you and left out of backups. It keeps up to 500 MB by default and drops the oldest clips first. Pins are never dropped.",
+        a: "Only on your Mac, readable only by you and left out of backups. It keeps up to 500 MB by default and drops the oldest copies first. The four you choose to keep are never dropped, and all of it is encrypted.",
       },
       {
         q: "What does it keep?",
@@ -209,14 +218,14 @@ export const doors: Door[] = [
         keys: ["⌘", "C"],
       },
       {
-        title: "Open the strip",
-        line: "Your recent copies, each with a letter",
+        title: "Open Keep",
+        line: "Eight recent copies, the newest under your index finger",
         keys: ["⇧", "⌘", "V"],
       },
       {
         title: "Paste with a letter",
         line: "Or press slash and search by what it says",
-        keys: ["!A", "then", "/"],
+        keys: ["!J", "or", "/"],
       },
     ],
     never: [
@@ -224,12 +233,12 @@ export const doors: Door[] = [
       "Store your history anywhere but this Mac",
       "Reorder your list when you paste",
     ],
-    detailTitle: "It reads what it keeps",
+    detailTitle: "Paste converted, with Control",
     detail: [
-      { name: "Times", line: "A timestamp reads as six hours ago" },
-      { name: "Colors", line: "#FF4F00 arrives as International Orange" },
-      { name: "Units", line: "12 ft arrives with 3.66 m" },
-      { name: "Sums", line: "Arithmetic arrives with its answer" },
+      { name: "Times", line: "A timestamp pastes as the time where you are" },
+      { name: "Colors", line: "#FF4F00 pastes as International Orange" },
+      { name: "Units", line: "12 ft pastes as 3.66 m" },
+      { name: "Sums", line: "Arithmetic pastes its answer" },
     ],
     description:
       "Clipboard history for Mac: everything you copy is kept on your Mac, pasted back with a letter, and found by what it says.",
@@ -254,6 +263,10 @@ export const doors: Door[] = [
         a: "The one your Mac suits, chosen for you. Apple's recognizer runs on any Mac, Parakeet on 16 GB of memory, and Qwen3-ASR on 24 GB and up.",
       },
       {
+        q: "Can I edit it with Vim?",
+        a: "Yes. The draft edits like any Mac text field until you choose the Vim style in Settings.",
+      },
+      {
         q: "Which microphone does it listen to?",
         a: "Your Mac's default input, or any microphone you name in Settings. A headset that goes silent is retried.",
       },
@@ -265,7 +278,7 @@ export const doors: Door[] = [
       {
         title: "Open the draft",
         line: "A soft note says it is listening",
-        keys: ["lode", "."],
+        keys: ["star", "."],
       },
       {
         title: "Talk, and type too",
@@ -282,16 +295,20 @@ export const doors: Door[] = [
       "Send your voice anywhere to be turned into text",
       "Type into your app before you press return",
     ],
-    detailTitle: "Edit without the mouse",
+    detailTitle: "Edit as you talk",
     detail: [
-      { name: "Edit", line: "Stop typing, start moving", keys: ["esc"] },
-      { name: "Find", line: "Jump to a letter", keys: ["⇧F", "b"] },
+      { name: "Move", line: "By a word, or click one", keys: ["⌥←"] },
+      { name: "Delete", line: "A word at a time", keys: ["⌥⌫"] },
       {
-        name: "Change",
-        line: "Replace a word, keep talking",
-        keys: ["c", "w"],
+        name: "Revise",
+        line: "Bring in what a field already says",
+        keys: ["star", "⇧."],
       },
-      { name: "Send", line: "From anywhere in the draft", keys: ["⏎"] },
+      {
+        name: "Close",
+        line: "Your words stay in the clipboard",
+        keys: ["esc"],
+      },
     ],
     description:
       "Dictation for Mac that you can edit before it lands: talk and type into one draft, turned into text on your Mac, and placed where your cursor was.",

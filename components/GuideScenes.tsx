@@ -1,21 +1,23 @@
 "use client";
 
 import Key from "@/components/Key";
+import Star from "@/components/Star";
 import {
   apps,
   AskBar,
+  Caret,
   Display,
   Foot,
   Glass,
   Keyboard,
   Label,
-  lodeLit,
+  starLit,
   pile,
   Sidebar,
   full,
-  findLights,
   useInView,
   useScript,
+  Win,
   type Step,
 } from "@/components/Scenes";
 
@@ -59,10 +61,10 @@ const launchStill: LaunchFrame = {
   ...launchRest,
   open: true,
   query: "cal",
-  caption: "Rows wear the letters you already gave",
+  caption: "An app that has a letter shows it",
 };
 const launchScript: Step<LaunchFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "space" }],
   [
     150,
@@ -80,7 +82,7 @@ const launchScript: Step<LaunchFrame>[] = [
     {
       query: "cal",
       key: "l",
-      caption: "Rows wear the letters you already gave",
+      caption: "An app that has a letter shows it",
     },
   ],
   [300, { key: null }],
@@ -143,7 +145,7 @@ export function SceneLauncher() {
           </ul>
         </Glass>
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
@@ -170,9 +172,9 @@ const chordStill: ChordFrame = {
   caption: "Side by side, from one hold",
 };
 const chordScript: Step<ChordFrame>[] = [
-  [1200, { held: true, caption: "Hold lode, and keep holding" }],
+  [1200, { held: true, caption: "Hold star, and keep holding" }],
   [700, { key: "M" }],
-  [180, { left: "mail", caption: "Mail, maximized" }],
+  [180, { left: "mail", caption: "Mail fills the display" }],
   [700, { key: "B", caption: "A second letter under the same hold" }],
   [180, { right: "browser", caption: "Side by side. Release, and it stands" }],
   [500, { key: null }],
@@ -214,7 +216,7 @@ export function SceneChord() {
           );
         })}
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
@@ -262,42 +264,42 @@ function WinLite({
   );
 }
 
-// Breaths: save a world at a letter, tear it down, bring it back.
-type BreathFrame = {
+// Layouts: save the windows on a letter, lose them, bring them back.
+type LayoutFrame = {
   held: boolean;
   keys: string[];
   world: boolean;
   caption: string;
 };
-const breathRest: BreathFrame = {
+const layoutRest: LayoutFrame = {
   held: false,
   keys: [],
   world: true,
   caption: "A layout worth keeping",
 };
-const breathStill: BreathFrame = {
-  ...breathRest,
-  caption: "Restored, apps relaunched if they had to be",
+const layoutStill: LayoutFrame = {
+  ...layoutRest,
+  caption: "Back as they were, closed apps opened again",
 };
-const breathScript: Step<BreathFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+const layoutScript: Step<LayoutFrame>[] = [
+  [1200, { held: true, caption: "Hold star" }],
   [600, { keys: ["'"] }],
-  [500, { keys: ["⇧", "w"], caption: "' then ⇧W saves this world at w" }],
+  [500, { keys: ["⇧", "w"], caption: "' then ⇧W saves these windows on w" }],
   [400, { keys: [], held: false }],
   [1800, { world: false, caption: "Later. Everything closed or moved" }],
-  [1600, { held: true, caption: "Hold lode" }],
+  [1600, { held: true, caption: "Hold star" }],
   [600, { keys: ["'"] }],
   [500, { keys: ["w"], caption: "' then w" }],
   [
     200,
-    { world: true, caption: "Restored, apps relaunched if they had to be" },
+    { world: true, caption: "Back as they were, closed apps opened again" },
   ],
   [400, { keys: [], held: false }],
-  [3400, { ...breathRest }],
+  [3400, { ...layoutRest }],
 ];
-export function SceneBreath() {
+export function SceneLayouts() {
   const { ref, active } = useInView();
-  const f = useScript(breathRest, breathStill, breathScript, active);
+  const f = useScript(layoutRest, layoutStill, layoutScript, active);
   const gone: React.CSSProperties = {
     ...full,
     opacity: 0,
@@ -320,7 +322,7 @@ export function SceneBreath() {
         />
       </Display>
       <Foot
-        lit={[...(f.held ? ["lode"] : []), ...f.keys]}
+        lit={[...(f.held ? ["star"] : []), ...f.keys]}
         caption={f.caption}
       />
     </div>
@@ -340,7 +342,7 @@ const chooseRest: ChooseFrame = {
   key: null,
   open: false,
   pick: 0,
-  caption: "Three Mail windows, one of them wanted",
+  caption: "Three Mail windows, and you want one of them",
 };
 const chooseStill: ChooseFrame = {
   ...chooseRest,
@@ -348,8 +350,8 @@ const chooseStill: ChooseFrame = {
   caption: "This app's windows, most recent first",
 };
 const chooseScript: Step<ChooseFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
-  [700, { key: "⇥" }],
+  [1200, { held: true, caption: "Hold star" }],
+  [700, { key: "⇥", caption: "Star, Shift and tab" }],
   [
     150,
     {
@@ -361,11 +363,11 @@ const chooseScript: Step<ChooseFrame>[] = [
   ],
   [
     1200,
-    { key: "j", pick: 1, caption: "Type part of a title, or walk the list" },
+    { key: "▼", pick: 1, caption: "Type part of a title, or walk the list" },
   ],
   [400, { key: null }],
   [900, { key: "⏎" }],
-  [150, { key: null, open: false, caption: "Summoned, maximized" }],
+  [150, { key: null, open: false, caption: "That one, filling the display" }],
   [3000, { ...chooseRest }],
 ];
 export function SceneChooser() {
@@ -402,7 +404,10 @@ export function SceneChooser() {
           </ul>
         </Glass>
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot
+        lit={f.key === "⇥" ? ["star", "⇧", "⇥"] : starLit(f.held, f.key)}
+        caption={f.caption}
+      />
     </div>
   );
 }
@@ -425,9 +430,15 @@ const undoStill: UndoFrame = {
   caption: "One timeline, every placement in it",
 };
 const undoScript: Step<UndoFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "N" }],
-  [180, { state: "single", caption: "Notes, maximized. The pair is parked" }],
+  [
+    180,
+    {
+      state: "single",
+      caption: "Notes fills the display, and the pair steps aside",
+    },
+  ],
   [400, { held: false, key: null }],
   [1600, { held: true, caption: "That was not what you wanted" }],
   [700, { key: "←" }],
@@ -467,8 +478,8 @@ export function SceneUndo() {
       <Foot
         lit={
           f.key === "←"
-            ? [...(f.held ? ["lode"] : []), "◀"]
-            : lodeLit(f.held, f.key)
+            ? [...(f.held ? ["star"] : []), "◀"]
+            : starLit(f.held, f.key)
         }
         caption={f.caption}
       />
@@ -500,7 +511,7 @@ const cmdStill: CmdFrame = {
   caption: "Every menu item, searched",
 };
 const cmdScript: Step<CmdFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "-" }],
   [
     150,
@@ -519,7 +530,7 @@ const cmdScript: Step<CmdFrame>[] = [
     {
       query: "arch",
       key: "h",
-      caption: "Each row wears the app's own shortcut",
+      caption: "Each row shows the app's own shortcut",
     },
   ],
   [300, { key: null }],
@@ -584,7 +595,7 @@ export function SceneCommands() {
           <span className="text-[#cfc6ba]">Archive</span>
         </Glass>
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
@@ -611,7 +622,7 @@ const scrollStill: ScrollFrame = {
   caption: "Hold j. Release, and it stops",
 };
 const scrollScript: Step<ScrollFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "`" }],
   [
     150,
@@ -619,7 +630,7 @@ const scrollScript: Step<ScrollFrame>[] = [
       held: false,
       key: null,
       mode: true,
-      caption: "Scroll mode. The pointer is already on the page",
+      caption: "Scroll. The pointer is already on the page",
     },
   ],
   [800, { key: "j", offset: 55, caption: "Hold j. Constant speed" }],
@@ -631,7 +642,7 @@ const scrollScript: Step<ScrollFrame>[] = [
     {
       key: "esc",
       mode: false,
-      caption: "esc, or any other lode gesture, leaves",
+      caption: "esc, or any other star gesture, leaves",
     },
   ],
   [300, { key: null }],
@@ -679,27 +690,22 @@ export function SceneScroll() {
           className="right-[3%] bottom-[4%] px-[10px] py-[5px] text-[9px]"
         >
           <span className="text-[#8c8277]">scroll</span>
-          <span className="ml-2 text-[#cfc6ba]">
-            j k · d u · gg ⇧G · ⇥ panes
-          </span>
+          <span className="ml-2 text-[#cfc6ba]">Browser</span>
         </Glass>
       </Display>
-      <Foot lit={lodeLit(f.held, f.key)} caption={f.caption} />
+      <Foot lit={starLit(f.held, f.key)} caption={f.caption} />
     </div>
   );
 }
 
-// The draft, editing: the field's own text pulled in, silent. It opens in
-// insert mode with the cursor at the end; esc makes it an editor, F and a
-// letter fly back with every reachable letter lit, c w changes the word,
-// and ⏎ puts the sentence back where it was.
-const original = "Meeting moved to Thursday, bring the budget.";
+// The draft, editing: the field's own text opens in it with the microphone
+// off and the cursor at the end, one word is changed, and return puts the
+// sentence back where it was.
+const original = "Bring the budget to the meeting on Thursday";
 const wrongWord = "Thursday";
 const rightWord = "Friday";
-const wrongAt = original.indexOf(wrongWord);
-const edited = original.replace(wrongWord, rightWord);
-type EditStage =
-  "rest" | "insert" | "normal" | "find" | "jumped" | "changed" | "placed";
+const kept = original.slice(0, original.indexOf(wrongWord));
+type EditStage = "rest" | "open" | "fixing" | "placed";
 type EditFrame = {
   held: boolean;
   keys: string[];
@@ -716,58 +722,36 @@ const editRest: EditFrame = {
 };
 const editStill: EditFrame = {
   ...editRest,
-  stage: "insert",
-  caption: "The field's text, pulled into the draft",
+  stage: "open",
+  caption: "The field's text, open in the draft",
 };
 const editTyping: Step<EditFrame>[] = rightWord
   .split("")
   .map((c, i): Step<EditFrame> => [
-    i === 0 ? 600 : 140,
+    i === 0 ? 700 : 140,
     { keys: [c.toLowerCase()], typed: rightWord.slice(0, i + 1) },
   ]);
 const editScript: Step<EditFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { keys: ["⇧", "."] }],
   [
     150,
     {
       held: false,
       keys: [],
-      stage: "insert",
-      caption: "The field's text, pulled into the draft. Silent",
+      stage: "open",
+      caption: "The field's text, open in the draft",
     },
   ],
   [
-    1400,
+    1600,
     {
-      keys: ["esc"],
-      stage: "normal",
-      caption: "esc. The draft becomes an editor",
-    },
-  ],
-  [350, { keys: [] }],
-  [
-    900,
-    {
-      keys: ["⇧", "f"],
-      stage: "find",
-      caption: "F. Every letter you can jump back to lights up",
+      keys: ["⌥", "⌫"],
+      stage: "fixing",
+      caption: "⌥⌫ deletes a word, as it does anywhere",
     },
   ],
   [400, { keys: [] }],
-  [
-    1200,
-    {
-      keys: ["⇧", "t"],
-      stage: "jumped",
-      caption: "T. The cursor is on Thursday",
-    },
-  ],
-  [350, { keys: [] }],
-  [900, { keys: ["c"], caption: "c, then w. Change the word" }],
-  [350, { keys: [] }],
-  [300, { keys: ["w"], stage: "changed" }],
-  [350, { keys: [] }],
   ...editTyping,
   [300, { keys: [] }],
   [1000, { keys: ["⏎"] }],
@@ -784,82 +768,28 @@ const editScript: Step<EditFrame>[] = [
 export function SceneEdit() {
   const { ref, active } = useInView();
   const f = useScript(editRest, editStill, editScript, active);
-  const st = f.stage;
-  const draft = st !== "rest" && st !== "placed";
-  const shown =
-    st === "changed"
-      ? original.slice(0, wrongAt) +
-        f.typed +
-        original.slice(wrongAt + wrongWord.length)
-      : original;
-  const lights =
-    st === "find" ? findLights(original, original.length) : new Set<number>();
-  const block =
-    st === "normal" || st === "find"
-      ? original.length - 1
-      : st === "jumped"
-        ? wrongAt
-        : -1;
-  const insertAt = st === "changed" ? wrongAt + f.typed.length : shown.length;
-  const caret = (
-    <span
-      key="caret"
-      className="bg-accent inline-block h-[1em] w-[2px] translate-y-[1px]"
-    />
-  );
+  const draft = f.stage === "open" || f.stage === "fixing";
   return (
     <div ref={ref} className="select-none">
       <Display title="Notes">
-        <div
-          className="absolute overflow-hidden rounded-[8px] bg-[#1d1916] shadow-[inset_0_1px_0_rgba(241,235,226,0.1),inset_0_0_0_0.5px_rgba(241,235,226,0.08),0_10px_24px_-10px_rgba(8,6,4,0.7)]"
-          style={full}
-        >
-          <div className="flex h-[16px] items-center gap-[4px] border-b border-[rgba(241,235,226,0.06)] px-[7px]">
-            <span className="h-[5px] w-[5px] rounded-full shadow-[inset_0_0_0_0.5px_#8c8277]" />
-            <span className="h-[5px] w-[5px] rounded-full shadow-[inset_0_0_0_0.5px_#8c8277]" />
-            <span className="h-[5px] w-[5px] rounded-full shadow-[inset_0_0_0_0.5px_#8c8277]" />
-            <span className="ml-[6px] text-[8px] font-medium text-[#a99f92]">
-              Notes
-            </span>
-          </div>
+        <Win name="Notes" tone="#d8c98f" style={full}>
           <div className="flex h-[calc(100%-16px)]">
             <Sidebar tone="#d8c98f" />
             <div className="flex-1 p-[10px] text-[9.5px] leading-[1.9] text-[#cfc6ba]">
               <p className={draft ? "text-[#8c8277]" : "text-[#f1ebe2]"}>
-                {st === "placed" ? edited : original}
+                {f.stage === "placed" ? kept + rightWord : original}
               </p>
             </div>
           </div>
-        </div>
+        </Win>
         <Glass
           show={draft}
           className="inset-x-[6%] bottom-[5%] px-[3%] py-[2.4%] text-[10px]"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-[#8c8277]">draft</span>
-            <span className="text-[8px] text-[#8c8277]">
-              {st === "insert" || st === "changed" ? "insert" : "normal"}
-            </span>
-          </div>
+          <span className="text-[#8c8277]">Editing</span>
           <p className="mt-[1.5%] font-mono leading-[1.6] text-[#f1ebe2]">
-            {shown.split("").flatMap((c, i) => {
-              const node = (
-                <span
-                  key={i}
-                  className={
-                    i === block
-                      ? "bg-[#f1ebe2] text-[#1e1814]"
-                      : lights.has(i)
-                        ? "text-accent font-medium"
-                        : ""
-                  }
-                >
-                  {c}
-                </span>
-              );
-              return block < 0 && i === insertAt ? [caret, node] : [node];
-            })}
-            {block < 0 && insertAt >= shown.length ? caret : null}
+            {f.stage === "fixing" ? kept + f.typed : original}
+            <Caret />
           </p>
           <div className="mt-[1.5%] text-[8px] text-[#8c8277]">
             ⏎ put it back · esc close
@@ -867,7 +797,7 @@ export function SceneEdit() {
         </Glass>
       </Display>
       <Foot
-        lit={[...(f.held ? ["lode"] : []), ...f.keys]}
+        lit={[...(f.held ? ["star"] : []), ...f.keys]}
         caption={f.caption}
       />
     </div>
@@ -896,9 +826,9 @@ const meetStill: MeetFrame = {
 };
 const meetScript: Step<MeetFrame>[] = [
   [1200, { chip: true, caption: "The next join, offered once" }],
-  [2000, { held: true, caption: "Tap lode twice to join" }],
+  [2000, { held: true, caption: "Tap star twice to join" }],
   [220, { held: false }],
-  [180, { key: "lode" }],
+  [180, { key: "star" }],
   [
     200,
     {
@@ -936,18 +866,18 @@ export function SceneMeeting() {
               4:52
             </span>
             <span
-              className={`px-[6px] ${f.held ? "bg-accent rounded-[4px] px-[5px] py-[1px] font-semibold text-[#1e1814] shadow-[0_1.5px_0_#a93608]" : "rounded-[4px] bg-[#2b2622] px-[5px] py-[1px] font-semibold text-[#f1ebe2] shadow-[0_1.5px_0_#110e0c]"}`}
+              className={`px-[6px] ${f.held ? "rounded-[4px] bg-[#f1e8df] px-[5px] py-[1px] shadow-[0_1.5px_0_#ada093]" : "rounded-[4px] bg-[#2b2622] px-[5px] py-[1px] font-semibold text-[#f1ebe2] shadow-[0_1.5px_0_#110e0c]"}`}
             >
-              lode lode
+              <Star size="10px" /> <Star size="10px" />
             </span>
           </div>
           <div className="mt-[1.6%] text-[8.5px] text-[#a99f92]">
-            opens in Work · matched calendar · lode ⌫ not this one
+            opens in Work, from your work calendar
           </div>
         </Glass>
       </Display>
       <Foot
-        lit={f.held || f.key === "lode" ? ["lode"] : []}
+        lit={f.held || f.key === "star" ? ["star"] : []}
         caption={f.caption}
       />
     </div>
@@ -976,7 +906,7 @@ const promoteStill: PromoteFrame = {
   caption: "⌘K: name it, or route every link like it",
 };
 const promoteScript: Step<PromoteFrame>[] = [
-  [1200, { held: true, caption: "Hold lode" }],
+  [1200, { held: true, caption: "Hold star" }],
   [700, { key: "⏎" }],
   [
     200,
@@ -987,7 +917,7 @@ const promoteScript: Step<PromoteFrame>[] = [
       caption: "A domain, typed once",
     },
   ],
-  [1400, { key: "⌘", caption: "⌘K promotes the row" }],
+  [1400, { key: "⌘", caption: "⌘K opens the card for that row" }],
   [
     200,
     {
@@ -997,7 +927,7 @@ const promoteScript: Step<PromoteFrame>[] = [
     },
   ],
   [400, { key: null }],
-  [2200, { key: "⏎", caption: "One line, written to your config" }],
+  [2200, { key: "⏎", caption: "Saved, one line in your settings" }],
   [200, { key: null, card: false, ask: null }],
   [2600, { ...promoteRest }],
 ];
@@ -1030,7 +960,7 @@ export function ScenePromote() {
             ? ["⌘"]
             : f.key === "k"
               ? ["⌘", "k"]
-              : lodeLit(f.held, f.key)
+              : starLit(f.held, f.key)
         }
         caption={f.caption}
       />

@@ -46,11 +46,11 @@ function anchor(title: string): string {
 }
 
 /** The lit keys for a lesson with no scene: what it names, lowercased,
-    with lode as the hold and compound chords split. */
+    with star as the hold and compound chords split. */
 function litFor(lesson: Lesson): string[] {
   if (lesson.lit) return lesson.lit;
   return lesson.keys.flatMap((k) => {
-    if (k === "lode") return ["lode"];
+    if (k === "⌥←") return ["⌥", "◀"];
     if (k === "⇧⌘V") return ["⇧", "⌘", "v"];
     if (k.length === 2 && k[0] === "⇧") return ["⇧", k[1]];
     return [k];
@@ -70,7 +70,7 @@ const names: Record<string, string> = {
   "→": "right arrow",
   space: "space",
   esc: "esc",
-  lode: "lode",
+  star: "star",
 };
 function say(key: string): string {
   if (names[key]) return names[key];
@@ -86,7 +86,7 @@ function say(key: string): string {
 function spoken(keys: string[]): string {
   if (keys.length === 0) return "";
   const parts = keys.map((k, i) =>
-    k === "lode" && i === 0 ? "hold lode" : say(k),
+    k === "star" && i === 0 ? "hold star" : say(k),
   );
   if (parts.length === 1)
     return parts[0].charAt(0).toUpperCase() + parts[0].slice(1);

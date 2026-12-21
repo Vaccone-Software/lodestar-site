@@ -1,6 +1,9 @@
 // A key on the page, drawn as the app draws it (design/10-key.md). Lit means
 // the one key to press next, in the orange, the way the app's own footer
-// lights the key it is waiting on.
+// lights the key it is waiting on. The star key wears Lodestar's mark, which
+// is orange already, so lit it turns to light clay instead.
+
+import Star from "@/components/Star";
 
 const punctuation = new Set([
   ".",
@@ -44,15 +47,20 @@ export default function Key({
   className?: string;
 }) {
   const text = legend(children);
+  const star = text === "star";
   const classes = [
     "key",
-    band(text),
+    star ? "star" : band(text),
     lit && "lit",
     down && "down",
     quiet && "quiet",
     className,
   ];
-  return <kbd className={classes.filter(Boolean).join(" ")}>{text}</kbd>;
+  return (
+    <kbd className={classes.filter(Boolean).join(" ")}>
+      {star ? <Star size="15px" /> : text}
+    </kbd>
+  );
 }
 
 export function Keys({
@@ -83,8 +91,8 @@ export function Keys({
   );
 }
 
-/** A written sequence: "!A" is a key lit, "then" is the word between two
-    presses. Where a page already has its one lit thing (a door page's
+/** A written sequence: "!A" is a key lit, "then" and "or" are words
+    between two presses. Where a page already has its one lit thing (a door page's
     Download), the sequence draws every key at rest. */
 export function KeySequence({
   keys,
@@ -96,9 +104,9 @@ export function KeySequence({
   return (
     <span className="inline-flex items-center gap-1">
       {keys.map((key, i) =>
-        key === "then" ? (
+        key === "then" || key === "or" ? (
           <span key={i} className="text-faint mx-1 text-[13px]">
-            then
+            {key}
           </span>
         ) : (
           <Key key={i} lit={lighting && key.startsWith("!")}>

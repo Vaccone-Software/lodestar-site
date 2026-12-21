@@ -12,7 +12,7 @@ import {
 } from "@/components/Scenes";
 import {
   Keys,
-  SceneBreath,
+  SceneLayouts,
   SceneChooser,
   SceneChord,
   SceneCommands,
@@ -31,7 +31,7 @@ const scenes: Record<string, () => React.ReactElement> = {
   launcher: SceneLauncher,
   chooser: SceneChooser,
   chord: SceneChord,
-  breath: SceneBreath,
+  layouts: SceneLayouts,
   undo: SceneUndo,
   page: ScenePage,
   promote: ScenePromote,
