@@ -13,7 +13,7 @@
       "properties": {
         "tap": {
           "type": "boolean",
-          "description": "A tap of lode arms the next key as a gesture, for one second, as if lode were held. Holding still works and is how the map appears.",
+          "description": "A tap of star arms the next key as a gesture, for one second, as if star were held. Holding still works and is how the map appears.",
           "default": true
         },
         "trigger": {
@@ -117,77 +117,77 @@
       "properties": {
         "breaths": {
           "type": "boolean",
-          "description": "lode ', saved layouts",
+          "description": "star ', saved layouts",
           "default": true
         },
         "commands": {
           "type": "boolean",
-          "description": "lode - the commands bar, the focused app's verbs",
+          "description": "star - the focused app's commands",
           "default": true
         },
         "display-move": {
           "type": "boolean",
-          "description": "lode [ and ], move across displays",
+          "description": "star [ and ], move across displays",
           "default": true
         },
         "draft": {
           "type": "boolean",
-          "description": "lode . speak into the draft, ⇧. revise the field in it",
+          "description": "star . speak into the draft, ⇧. revise the field in it",
           "default": true
         },
         "flip-orientation": {
           "type": "boolean",
-          "description": "lode \\, flip the layout axis",
+          "description": "star \\, flip the layout axis",
           "default": true
         },
         "graph": {
           "type": "boolean",
-          "description": "lode letter chains to your apps",
+          "description": "star and a letter opens your app, star = changes the letters",
           "default": true
         },
         "hints": {
           "type": "boolean",
-          "description": "lode ; click hints, ⇧; sticky",
+          "description": "star ; click hints, a letter clicks",
           "default": true
         },
         "index-jump": {
           "type": "boolean",
-          "description": "lode 1…9 jump, ⇧1…9 slide",
+          "description": "star 1…9 jump, ⇧1…9 slide",
           "default": true
         },
         "launcher": {
           "type": "boolean",
-          "description": "lode space, the app launcher",
+          "description": "star space, the app launcher",
           "default": true
         },
         "layout-undo": {
           "type": "boolean",
-          "description": "lode ← undo, lode → redo",
+          "description": "star ← undo, star → redo",
           "default": true
         },
         "maximize": {
           "type": "boolean",
-          "description": "lode 0 fill the display with the focused window, ⇧0 beside",
+          "description": "star 0 fill the display with the focused window, ⇧0 beside",
           "default": true
         },
         "scroll": {
           "type": "boolean",
-          "description": "lode ` , keyboard scrolling",
+          "description": "star ` , keyboard scrolling",
           "default": true
         },
         "select": {
           "type": "boolean",
-          "description": "lode /, select text by typing it",
+          "description": "star /, select text by typing it",
           "default": true
         },
         "settings": {
           "type": "boolean",
-          "description": "lode , , the settings window",
+          "description": "star , , the settings window",
           "default": true
         },
         "web-bar": {
           "type": "boolean",
-          "description": "lode ⏎, links and search",
+          "description": "star ⏎, links and search",
           "default": true
         }
       },
@@ -367,7 +367,7 @@
       "properties": {
         "enabled": {
           "type": "boolean",
-          "description": "⇧⌘V opens the clipboard strip. The one Lodestar binding outside the lode key, so it is also the one that can collide with an app; false gives ⇧⌘V back.",
+          "description": "⇧⌘V opens the clipboard strip. The one Lodestar binding outside the star key, so it is also the one that can collide with an app; false gives ⇧⌘V back.",
           "default": true
         },
         "exclude": {
@@ -433,8 +433,8 @@
       "properties": {
         "enabled": {
           "type": "boolean",
-          "description": "Mark mistakes as you write; lode ⇥ letters the marks.",
-          "default": false
+          "description": "Mark mistakes as you write; star ⇥ letters the marks.",
+          "default": true
         },
         "model": {
           "type": "string",
@@ -464,9 +464,9 @@
         }
       },
       "additionalProperties": false,
-      "description": "The editor: marks under mistakes, lode ⇥ to fix.",
+      "description": "The editor: marks under mistakes, star ⇥ to fix.",
       "default": {
-        "enabled": false,
+        "enabled": true,
         "model": "",
         "skip-apps": {}
       }
@@ -565,7 +565,7 @@
       "additionalProperties": {
         "$ref": "#/definitions/graphNode"
       },
-      "description": "lode + letter chains → apps. Values: app name or <browser>:<profile name>.",
+      "description": "star + letter chains → apps. Values: app name or <browser>:<profile name>.",
       "default": {}
     },
     "draft": {
@@ -618,7 +618,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "The draft: lode . speaks, lode ⇧. revises.",
+      "description": "The draft: star . speaks, star ⇧. revises.",
       "default": {
         "editing-style": "standard",
         "input": "",
