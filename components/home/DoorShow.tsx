@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import Key from "@/components/Key";
+import Key, { StarNote } from "@/components/Key";
 import {
   KeepDoor,
   SpeakDoor,
@@ -89,12 +89,15 @@ export default function DoorShow({
           <Picture active rows={rows} />
         </div>
       </div>
-      <figcaption className="inline-flex items-center gap-1">
-        {gestures[slug].map((g) => (
-          <Key key={g.name} down={!!down[g.name]}>
-            {g.legend === "letter" ? letter : g.legend}
-          </Key>
-        ))}
+      <figcaption className="grid justify-items-center gap-3">
+        <span className="inline-flex items-center gap-1">
+          {gestures[slug].map((g) => (
+            <Key key={g.name} down={!!down[g.name]}>
+              {g.legend === "letter" ? letter : g.legend}
+            </Key>
+          ))}
+        </span>
+        {gestures[slug].some((g) => g.legend === "star") ? <StarNote /> : null}
       </figcaption>
     </figure>
   );

@@ -10,7 +10,7 @@ import {
 } from "react";
 import DownloadPill from "@/components/DownloadPill";
 import Foot from "@/components/Foot";
-import Key, { Keys } from "@/components/Key";
+import Key, { Keys, StarNote } from "@/components/Key";
 import {
   KeepDoor,
   SpeakDoor,
@@ -417,6 +417,7 @@ export default function Home({
             <div>
               <h1 className={styles.headline}>{headline}</h1>
               <p className={styles.subline}>{subline}</p>
+              <StarNote className="mt-3" />
             </div>
             <div ref={get} className={styles.get}>
               <DownloadPill fallback={tag} />

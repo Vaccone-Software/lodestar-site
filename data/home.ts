@@ -5,6 +5,8 @@
 
 export const headline = "Everything one key away";
 export const subline = "Write, switch, keep and speak, anywhere on your Mac";
+/** Which key the star is. It follows the drawn key, or the word "Star". */
+export const starKey = "is the right ⌘ key, beside your space bar";
 export const facts = "Free · macOS 27 or later · Apple silicon";
 
 /** The wireframe a wall window draws beneath its words. */

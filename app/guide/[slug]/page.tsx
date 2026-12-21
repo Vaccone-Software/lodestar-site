@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Foot from "@/components/Foot";
 import Nav from "@/components/Nav";
 import GuideScene from "@/components/GuideScene";
-import { Keys as KeyCaps } from "@/components/Key";
+import { Keys as KeyCaps, StarNote } from "@/components/Key";
 import Options from "@/components/Options";
 import Permalink from "@/components/Permalink";
 import { guide, type Lesson } from "@/data/guide";
@@ -227,6 +227,7 @@ export default async function Page({
         <p className="text-dim mt-4 max-w-[52ch] text-[18px] leading-[1.5]">
           {page.blurb}
         </p>
+        <StarNote className="mt-4" />
 
         {/* At a glance: every lesson on the page, with its keys, one line
             each, for the hand that only needs reminding. */}

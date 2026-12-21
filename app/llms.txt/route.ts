@@ -1,5 +1,6 @@
 import { doors } from "@/data/doors";
 import { guide } from "@/data/guide";
+import { starKey } from "@/data/home";
 import { rivals } from "@/data/rivals";
 import { site } from "@/lib/seo";
 
@@ -17,6 +18,7 @@ export function GET() {
     "- Price: free, with no account",
     "- Requires: macOS 27 or later on Apple silicon",
     "- Install: download the disk image from the site, or `brew install --cask vaccone-software/tap/lodestar`",
+    `- Star, the key most gestures begin with, ${starKey}`,
     "- Privacy: writing, voice and clipboard are processed on the Mac and never sent to a server",
     "- Source: https://github.com/Vaccone-Software/lodestar (Functional Source License, becoming MIT after two years)",
     "",

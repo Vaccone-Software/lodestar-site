@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Foot from "@/components/Foot";
 import GuideSearch from "@/components/GuideSearch";
+import { StarNote } from "@/components/Key";
 import Nav from "@/components/Nav";
 import { doors } from "@/data/doors";
 import { guide, type GuidePage } from "@/data/guide";
@@ -125,6 +126,7 @@ export default async function GuideIndex() {
           lessons for when you are ready, the fine print nobody finds by
           pressing keys, and the settings behind it.
         </p>
+        <StarNote className="mt-4" />
 
         <div className="mt-8 max-w-[720px]">
           <GuideSearch />

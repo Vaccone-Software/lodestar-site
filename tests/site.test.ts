@@ -11,7 +11,7 @@ import { chromium, type Browser } from "playwright";
 import { doors, shared } from "@/data/doors";
 import { guide } from "@/data/guide";
 import { rivals } from "@/data/rivals";
-import { features, headline, subline } from "@/data/home";
+import { features, headline, starKey, subline } from "@/data/home";
 
 let server: ReturnType<typeof Bun.spawn>;
 let origin = "";
@@ -86,6 +86,18 @@ describe("the front page", () => {
     expect(html).toContain('placeholder="Where to?"');
     for (const door of doors) expect(text(html)).toContain(door.what);
     for (const feature of features) expect(text(html)).toContain(feature.line);
+  });
+
+  test("every page that teaches the star says which key it is", async () => {
+    for (const path of [
+      "/",
+      "/write",
+      "/switch",
+      "/speak",
+      "/guide",
+      ...guide.map((g) => `/guide/${g.slug}`),
+    ])
+      expect(text((await page(path)).html), path).toContain(starKey);
   });
 
   test("the link card is drawn", async () => {

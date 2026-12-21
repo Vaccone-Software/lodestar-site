@@ -4,6 +4,7 @@
 // is orange already, so lit it turns to light clay instead.
 
 import Star from "@/components/Star";
+import { starKey } from "@/data/home";
 
 const punctuation = new Set([
   ".",
@@ -57,9 +58,22 @@ export default function Key({
     className,
   ];
   return (
-    <kbd className={classes.filter(Boolean).join(" ")}>
+    <kbd
+      className={classes.filter(Boolean).join(" ")}
+      title={star ? `Star ${starKey}` : undefined}
+    >
       {star ? <Star size="15px" /> : text}
     </kbd>
+  );
+}
+
+/** Which key the star is, said wherever a reader first meets it. */
+export function StarNote({ className = "" }: { className?: string }) {
+  return (
+    <p className={`text-ink text-[16px] leading-[1.6] ${className}`.trim()}>
+      <Key className="mr-1.5 align-middle">star</Key>
+      {starKey}
+    </p>
   );
 }
 
