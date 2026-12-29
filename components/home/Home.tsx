@@ -103,10 +103,14 @@ export default function Home({ tag }: { tag: string | null }) {
         </picture>
 
         <nav aria-label="Lodestar" className={styles.nav}>
-          <a href="/" className={`font-display ${styles.word}`}>
+          <a
+            href="/"
+            className={`font-display ${styles.word}`}
+            data-tile="name"
+          >
             Lodestar
           </a>
-          <div className={styles.links}>
+          <div className={styles.links} data-tile="links">
             <a href="/guide" className={styles.guide}>
               Guide
             </a>
@@ -186,8 +190,10 @@ export default function Home({ tag }: { tag: string | null }) {
         ))}
 
         <footer className={`caps ${styles.foot}`}>
-          <span>A passion project by Vaccone</span>
-          <span>
+          <span className={styles.made} data-tile="made">
+            A passion project by Vaccone
+          </span>
+          <span className={styles.legal} data-tile="legal">
             <a href="/research">Research</a>
             <a href="/privacy">Privacy</a>
           </span>

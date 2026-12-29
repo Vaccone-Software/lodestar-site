@@ -45,7 +45,7 @@ export const placement = `${place(desk, unit.desk)}@media ${tall}{${place(phone,
 
 // The wall is drawn at one size and scaled to the window, before the first
 // paint, so nothing moves when the page wakes. Wide, the tiles that carry
-// words fill the window's width, with a margin of plain tiles once there
+// words, from the row with the name to the row that ends the page, fill the window's width, with a margin of plain tiles once there
 // is room for one, and never stand taller than the window; the wall is
 // drawn well past them on every side, so it covers a square window as it
 // does a broad one. Tall, it is as wide as the window, and no wider than a
@@ -53,4 +53,4 @@ export const placement = `${place(desk, unit.desk)}@media ${tall}{${place(phone,
 // the page as it rendered it.
 export const fit = `(function(){var r=document.documentElement,s=document.head.appendChild(document.createElement("style"));function f(){var w=r.clientWidth,h=innerHeight;s.textContent=":root{--z:"+(innerWidth<960||innerWidth/h<=0.9?Math.min(w,560)/${
   phone.w * unit.phone
-}:Math.min(Math.max(w/${15 * unit.desk},Math.min(w/${14.2 * unit.desk},1)),h/${8.2 * unit.desk}))+"}"}f();addEventListener("resize",f)})()`;
+}:Math.min(Math.max(w/${15 * unit.desk},Math.min(w/${14.2 * unit.desk},1)),h/${9.7 * unit.desk}))+"}"}f();addEventListener("resize",f)})()`;

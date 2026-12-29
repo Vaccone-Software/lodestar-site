@@ -32,29 +32,26 @@
   display: flex;
 }
 
+/* The name, the links and the page's last line each stand on a tile of
+   their own in the wall, so the row they make is part of it. */
 .nav,
 .foot {
-  position: fixed;
-  z-index: 5;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 26px;
+  display: contents;
 }
-.nav {
-  top: 0;
-  height: 56px;
+.word,
+.links,
+.made,
+.legal {
+  align-items: center;
+  padding: 0 24px;
 }
 .word {
   font-weight: 600;
-  font-size: 21px;
-  letter-spacing: -0.01em;
+  font-size: 25px;
+  letter-spacing: -0.015em;
 }
 .links {
-  display: flex;
-  align-items: center;
+  justify-content: flex-end;
   gap: 26px;
   color: #d8cec2;
   font-size: 15px;
@@ -64,12 +61,10 @@
   color: var(--ink);
 }
 .foot {
-  bottom: 0;
-  height: 44px;
   color: var(--dim);
 }
-.foot span {
-  display: flex;
+.legal {
+  justify-content: flex-end;
   gap: 22px;
 }
 
@@ -223,7 +218,29 @@
   .nav,
   .foot {
     position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 0 20px;
+  }
+  .nav {
+    top: 0;
+    height: 56px;
+  }
+  .nav .word,
+  .nav .links,
+  .foot .made,
+  .foot .legal {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+  .nav .word {
+    font-size: 21px;
   }
   .links {
     gap: 18px;
@@ -233,7 +250,6 @@
   }
   .foot {
     bottom: 18px;
-    height: auto;
     flex-direction: column;
     gap: 12px;
   }

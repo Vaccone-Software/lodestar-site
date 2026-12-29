@@ -40,24 +40,37 @@ def desk():
             fill.append((x, y, w, h, glazes[i % len(glazes)]))
             x += w
             i += 1
-    run(-2, 18, 0, 1, [2.5, 1.5, 3, 2, 1, 2.5, 1.5, 3, 1, 2], ["dark", "dark", "dark", "dark", "terra", "dark", "gloss", "dark", "dark", "gloss"])
-    run(-2.5, 18, -1.2, 1.2, [3, 2, 1.5, 3.5, 2, 2.5, 1.5, 3, 2], ["gloss", "dark", "dark", "dark", "gloss", "dark", "terra", "dark", "dark"])
-    run(-2, 18, 9, 1, [3, 1, 2, 2.5, 1.5, 3, 2, 1, 2.5, 1.5], ["dark", "gloss", "dark", "dark", "dark", "gloss", "dark", "terra", "dark", "gloss"])
-    run(-1.5, 18, 10, 1.2, [2, 3, 2.5, 1.5, 2, 3.5, 2, 2.5], ["dark", "dark", "gloss", "dark", "terra", "dark", "dark", "gloss"])
+    def row(y, h, parts):
+        x = -4.5
+        for part in parts:
+            if isinstance(part[0], str):
+                name, w = part
+                t.append(dict(id=name, kind="bar", x=x, y=y, w=w, h=h, glaze="dark"))
+            else:
+                w, g = part
+                fill.append((x, y, w, h, g))
+            x += w
+    row(0.15, 0.85, [(2, "dark"), (1.5, "gloss"), (2, "dark"), ("name", 2.4), (2.6, "dark"), (1.2, "terra"), (2.2, "dark"), (1.6, "gloss"), ("links", 4), (1.5, "dark"), (2.5, "dark"), (1.5, "gloss")])
+    row(9, 0.75, [(1.5, "gloss"), (2.5, "dark"), (1.5, "dark"), ("made", 4.4), (2.2, "dark"), (1.4, "terra"), (3, "dark"), ("legal", 3), (2, "dark"), (1.5, "gloss"), (2, "dark")])
+    run(-5, 20, -1.2, 1.35, [3, 2, 1.5, 3.5, 2, 2.5, 1.5, 3, 2], ["gloss", "dark", "dark", "dark", "gloss", "dark", "terra", "dark", "dark"])
+    run(-4.5, 20, 9.75, 1.45, [2, 3, 2.5, 1.5, 2, 3.5, 2, 2.5], ["dark", "dark", "gloss", "dark", "terra", "dark", "dark", "gloss"])
     for x in (-1, 15):
         for (yy, hh, g) in ([(1, 1.4, "dark"), (2.4, 2.6, "gloss"), (5, 1.3, "terra"), (6.3, 1.3, "dark"), (7.6, 1.4, "dark")] if x < 0 else [(1, 1.4, "gloss"), (2.4, 1.3, "dark"), (3.7, 1.3, "terra"), (5, 2.6, "dark"), (7.6, 1.4, "dark")]):
             fill.append((x, yy, 2, hh, g))
         for (yy, hh, g) in [(1, 3, "dark"), (4, 2.5, "dark"), (6.5, 2.5, "gloss")]:
             fill.append((x - 2 if x < 0 else x + 2, yy, 2, hh, g))
-    run(-2.5, 18, -2.2, 1, [2, 3, 1.5, 2.5, 1, 3, 2, 1.5, 2.5], ["dark", "dark", "terra", "dark", "gloss", "dark", "dark", "gloss", "dark"])
-    run(-2, 18, -3.4, 1.2, [3.5, 2, 2.5, 1.5, 3, 2, 1.5, 3], ["dark", "gloss", "dark", "dark", "dark", "terra", "dark", "gloss"])
-    run(-2, 18, 11.2, 1, [1.5, 2.5, 3, 2, 1, 2.5, 3, 1.5, 2], ["gloss", "dark", "dark", "terra", "dark", "dark", "gloss", "dark", "dark"])
-    run(-2.5, 18, 12.2, 1.2, [3, 2.5, 2, 3.5, 1.5, 2, 3, 2], ["dark", "dark", "gloss", "dark", "dark", "terra", "dark", "dark"])
+        for (yy, hh, g) in [(1, 2, "gloss"), (3, 3.2, "dark"), (6.2, 2.8, "dark")] if x < 0 else [(1, 2.6, "dark"), (3.6, 2, "terra"), (5.6, 3.4, "dark")]:
+            fill.append((x - 4 if x < 0 else x + 4, yy, 2, hh, g))
+    run(-5.5, 20, -2.2, 1, [2, 3, 1.5, 2.5, 1, 3, 2, 1.5, 2.5], ["dark", "dark", "terra", "dark", "gloss", "dark", "dark", "gloss", "dark"])
+    run(-5, 20, -3.4, 1.2, [3.5, 2, 2.5, 1.5, 3, 2, 1.5, 3], ["dark", "gloss", "dark", "dark", "dark", "terra", "dark", "gloss"])
+    run(-5, 20, 11.2, 1, [1.5, 2.5, 3, 2, 1, 2.5, 3, 1.5, 2], ["gloss", "dark", "dark", "terra", "dark", "dark", "gloss", "dark", "dark"])
+    run(-5.5, 20, 12.2, 1.2, [3, 2.5, 2, 3.5, 1.5, 2, 3, 2], ["dark", "dark", "gloss", "dark", "dark", "terra", "dark", "dark"])
     for i, (x, y, w, h, g) in enumerate(fill):
         t.append(dict(id=f"fill{i}", kind="fill", x=x, y=y, w=w, h=h, glaze=g))
     for tile in t:
+        tile["x"] += 4
         tile["y"] += 3
-    return W, 16, t, dict(x=8, y=6.3, r=0.78)
+    return 24, 16, t, dict(x=12, y=6.3, r=0.78)
 
 def phone():
     W = 6
@@ -210,7 +223,7 @@ def disc(cx, cy, r, z0, z1, mat, bevel=0.02):
     return finish(o, mat, bevel)
 
 GAP = 0.035
-LIFT = dict(panel=0.16, door=0.2, feature=0.13, fill=0.1)
+LIFT = dict(panel=0.16, door=0.2, feature=0.13, bar=0.13, fill=0.1)
 faces = {}
 for t in tiles:
     z = LIFT[t["kind"]] + (random.uniform(-0.05, 0.05) if t["kind"] in ("fill", "feature") else 0)
