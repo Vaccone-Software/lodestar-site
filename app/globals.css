@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
-/* The site wears the app's own look, Ceramic (the app's design/ contracts):
-   matte, opaque, lit from above. Espresso is the one ground, since the site
-   is a place you visit at any hour and the orange reads best on it. A pane
-   is one colour with a rim along its top edge and a hairline round it; what
-   you can press stands on a visible side; a place you type into sinks; the
-   chosen thing is a slab in clay, the other look.
+/* The site is a wall of fired tiles (Kiln). Three clays and a joint: dark
+   stoneware for most of the wall, pale clay for what shows the product,
+   terracotta for emphasis, and a near-black joint between them. A tile is
+   photographed material (public/kiln, rendered by tools in the app's repo),
+   never a gradient, and nothing on the wall glows.
 
-   One family, the system's sans, on the app's four sizes. Mono only where
-   vim is: the draft. No serif, no italic, no letter-spaced capitals.
+   Inside a tile the app's own look, Ceramic, still holds: a key stands on
+   its side, a place you type into sinks, and a clay tile carries the other
+   look whole.
 
-   One colour, International Orange, and it is rare: the one thing to press
-   on a page, the switch that is on, the caret. */
+   Two families. New York, the Mac's serif, says every headline and name;
+   the system's sans says everything else. Mono only for code and the small
+   capitals of a footer. No italic.
+
+   One colour, International Orange, and it is rare: the mark, the one thing
+   to press on a page, the caret. */
 :root {
   /* Espresso */
   --ground: #120f0c;
@@ -45,6 +49,13 @@
   --control: 8.4px;
   --mark: 3.2px;
   --curve: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* The wall */
+  --joint: #070605;
+  --tile: #302720;
+  --tile-clay: #c3b19e;
+  --tile-terra: #953823;
+  --tile-night: #282421;
+  --gap: 5px;
   color-scheme: dark;
 }
 
@@ -65,8 +76,8 @@
     -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter),
     "Helvetica Neue", Arial, sans-serif;
   --font-display:
-    -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter),
-    "Helvetica Neue", Arial, sans-serif;
+    ui-serif, "New York", var(--font-newsreader), "Iowan Old Style", Georgia,
+    serif;
   --font-mono: ui-monospace, "SF Mono", var(--font-jetbrains), Menlo, monospace;
 }
 
@@ -76,7 +87,7 @@
   /* The ground is painted on the root, so it is also what the rubber-band
      shows past either end of a page. */
   html {
-    background-color: var(--ground);
+    background-color: var(--joint);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -147,6 +158,63 @@
     --key-top: rgb(241 235 226 / 0.1);
     --key-lip: #110e0c;
     color: var(--ink);
+  }
+
+  /* The wall: tiles set edge to edge with a joint between them. */
+  .wall {
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap);
+    background: var(--joint);
+  }
+
+  /* A tile: fired material with a worn top edge and a shadowed foot. Dark
+     stoneware unless it says otherwise. */
+  .tile {
+    position: relative;
+    min-width: 0;
+    border-radius: 5px;
+    background: var(--tile) url("/kiln/dark.jpg") center / 900px;
+    color: var(--ink);
+    box-shadow:
+      inset 0 1px 0 rgb(255 240 225 / 0.09),
+      inset 0 -2px 0 rgb(0 0 0 / 0.32),
+      inset 0 0 0 0.5px rgb(0 0 0 / 0.5);
+  }
+  .tile.night {
+    background: var(--tile-night) url("/kiln/night.jpg") center / 900px;
+  }
+  .tile.terra {
+    --dim: #f3d9cc;
+    --faint: #f3d9cc;
+    --hair: rgb(20 8 4 / 0.22);
+    --key: #2a140b;
+    --key-lip: #1a0b05;
+    --edge: rgb(0 0 0 / 0.2);
+    background: var(--tile-terra) url("/kiln/terra.jpg") center / 900px;
+    color: #f6efe6;
+  }
+  .tile.clay {
+    --dim: #54483f;
+    --faint: #54483f;
+    background: var(--tile-clay) url("/kiln/clay.jpg") center / 900px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 250 242 / 0.45),
+      inset 0 -2px 0 rgb(60 40 25 / 0.28),
+      inset 0 0 0 0.5px rgb(60 40 25 / 0.35);
+  }
+  a.tile {
+    text-decoration: none;
+  }
+  a.tile:hover {
+    filter: brightness(1.08);
+  }
+
+  /* The small capitals of a footer or a label over a list. */
+  .caps {
+    font: 500 11px/1.2 var(--font-mono);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
   }
 
   /* A pane: one opaque colour, a rim along its top edge that thins round the

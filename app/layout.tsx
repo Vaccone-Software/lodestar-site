@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { StarSheet } from "@/components/Star";
 import "./globals.css";
 
@@ -19,6 +19,14 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
+  display: "swap",
+});
+
+// New York says the headlines on a Mac; Newsreader stands in elsewhere.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -69,7 +77,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${jetbrains.variable} ${newsreader.variable}`}
     >
       <body>
         <a
