@@ -211,6 +211,23 @@
   }
 
   /* The small capitals of a footer or a label over a list. */
+  /* Where a clay tile shows the product: a well pressed into it, in the
+     clay's own paper. The captures are photographed on a flat pale ground
+     and multiplied in, so the ground takes the well's colour and only the
+     product stands on it. */
+  .well {
+    overflow: hidden;
+    border-radius: 9px;
+    background: #f2ebe1;
+    box-shadow:
+      inset 0 1.5px 3px rgb(52 36 22 / 0.3),
+      inset 0 0 0 0.5px rgb(52 36 22 / 0.22),
+      0 1px 0 rgb(255 248 238 / 0.45);
+  }
+  .well img {
+    mix-blend-mode: multiply;
+  }
+
   .caps {
     font: 500 11px/1.2 var(--font-mono);
     letter-spacing: 0.07em;

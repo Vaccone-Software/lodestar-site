@@ -166,24 +166,21 @@
   justify-content: center;
   min-height: 0;
   margin-top: 8px;
-  padding: 10px;
-  border-radius: 10px;
-  background: #f6f6f7;
-  box-shadow: inset 0 0 0 0.5px rgb(30 24 20 / 0.16);
 }
+/* Each capture is set as large as its well allows: the ground around the
+   product is plain, so what falls outside the well is nothing. */
 .frame img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-.paper {
-  background: #fff;
+  flex: none;
+  width: var(--w, auto);
+  height: var(--h, auto);
+  max-width: none;
+  transform: translateX(var(--x, 0));
 }
 .door:hover .frame,
 .door:focus-visible .frame {
-  box-shadow: inset 0 0 0 1.5px #1e1814;
+  box-shadow:
+    inset 0 1.5px 3px rgb(52 36 22 / 0.3),
+    inset 0 0 0 1.5px #1e1814;
 }
 
 .feature {

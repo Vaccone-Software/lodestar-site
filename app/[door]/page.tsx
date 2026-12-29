@@ -168,7 +168,7 @@ export default async function Page({
           className={`tile clay col-span-12 m-0 flex flex-col items-center justify-center gap-6 p-4 md:p-7 ${wide ? "" : "lg:col-span-7"}`}
         >
           <div
-            className={`w-full overflow-hidden rounded-[8px] bg-[#f6f6f7] shadow-[inset_0_0_0_0.5px_rgb(30_24_20/0.14)] ${capture.cap}`}
+            className={`well w-full ${capture.cap}`}
             style={{
               aspectRatio: `${capture.image.width} / ${capture.image.height}`,
             }}

@@ -32,6 +32,15 @@ const doorKeys: Record<Slug, string[]> = {
   speak: ["star", "."],
 };
 
+/** How large each capture stands in its well, by the side that binds, and
+    how far it moves to centre what it shows. */
+const fill: Record<Slug, Record<string, string>> = {
+  write: { "--w": "114%", "--x": "7.4%" },
+  switch: { "--h": "122%" },
+  keep: { "--h": "100%" },
+  speak: { "--w": "112%" },
+};
+
 /** The real product, photographed on a flat ground. */
 const pictures: Record<
   Slug,
@@ -142,7 +151,8 @@ export default function Home({ tag }: { tag: string | null }) {
                 <Keys keys={doorKeys[door.slug]} className="ml-auto" />
               </span>
               <span
-                className={`${styles.frame} ${door.slug === "write" ? styles.paper : ""}`}
+                className={`well ${styles.frame}`}
+                style={fill[door.slug] as React.CSSProperties}
               >
                 <img
                   src={picture.src}
