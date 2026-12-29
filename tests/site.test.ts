@@ -81,9 +81,10 @@ describe("the front page", () => {
     }
   });
 
-  test("the launcher asks where to, and names the doors and the eight", async () => {
+  test("the wall names the doors and the eight, and shows the real product", async () => {
     const { html } = await page("/");
-    expect(html).toContain('placeholder="Where to?"');
+    for (const door of doors)
+      expect(html).toMatch(new RegExp(`src="/kiln/${door.slug}[^"]*\\.webp"`));
     for (const door of doors) expect(text(html)).toContain(door.what);
     for (const feature of features) expect(text(html)).toContain(feature.line);
   });
@@ -299,9 +300,9 @@ describe("layout", () => {
   }, 30_000);
   afterAll(async () => browser?.close());
 
-  // A big display shows the whole room on one screen; a laptop shows the
-  // line, the download, the launcher and the doors on its first screen and
-  // scrolls to the eight; narrower windows stack.
+  // A laptop or a big display shows the whole wall on one screen: the line,
+  // the download, the doors and the eight. Narrower windows get the tall
+  // wall, and scroll.
   const widths: [number, number][] = [
     [1920, 1080],
     [1440, 900],
@@ -310,7 +311,7 @@ describe("layout", () => {
     [320, 640],
   ];
   for (const [width, height] of widths) {
-    test(`at ${width} wide the headline is one line and nothing scrolls sideways`, async () => {
+    test(`at ${width} wide the headline is two lines and nothing scrolls sideways`, async () => {
       const tab = await browser.newPage({ viewport: { width, height } });
       await tab.goto(origin, { waitUntil: "domcontentloaded" });
       await tab.waitForSelector("h1");
@@ -318,16 +319,24 @@ describe("layout", () => {
         const h1 = document.querySelector("h1")!;
         const range = document.createRange();
         range.selectNodeContents(h1);
-        const lines = new Set(
-          [...range.getClientRects()].map((rect) => Math.round(rect.top)),
-        );
+        // Each line of the headline is a block of its own, so the lines are
+        // counted from the words, not from the boxes around them.
+        const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+        const tops: number[] = [];
+        while (walker.nextNode()) {
+          const text = document.createRange();
+          text.selectNodeContents(walker.currentNode);
+          for (const rect of text.getClientRects())
+            tops.push(Math.round(rect.top));
+        }
+        const lines = new Set(tops);
         const words = range.getBoundingClientRect();
         const download = document
           .querySelector("a.key.big, button.key.big")!
           .getBoundingClientRect();
-        const bar = document
-          .querySelector('input[aria-label="Where to?"]')!
-          .getBoundingClientRect();
+        const doors = [...document.querySelectorAll("[data-tile] img")].map(
+          (img) => img.getBoundingClientRect().bottom,
+        );
         return {
           lines: lines.size,
           left: words.left,
@@ -337,18 +346,18 @@ describe("layout", () => {
           viewport: window.innerWidth,
           height: window.innerHeight,
           download: download.bottom,
-          bar: bar.bottom,
+          doors: Math.max(...doors),
         };
       });
-      expect(measure.lines).toBe(1);
+      expect(measure.lines).toBe(2);
       expect(measure.left).toBeGreaterThanOrEqual(0);
       expect(measure.right).toBeLessThanOrEqual(measure.viewport);
       expect(measure.page).toBeLessThanOrEqual(measure.viewport);
       // The download is always on the first screen.
       expect(measure.download).toBeLessThanOrEqual(measure.height);
       if (width >= 1180)
-        expect(measure.bar).toBeLessThanOrEqual(measure.height);
-      if (width >= 1920)
+        expect(measure.doors).toBeLessThanOrEqual(measure.height);
+      if (width >= 1180)
         expect(measure.tall).toBeLessThanOrEqual(measure.height);
       await tab.close();
     }, 30_000);

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Home from "@/components/home/Home";
-import Nav from "@/components/Nav";
-import { downloadFor } from "@/lib/releases";
+import { fit, placement } from "@/components/home/kiln";
 import { stableRelease } from "@/lib/server/stable";
 import { appJsonLd, graph, makerJsonLd, siteJsonLd } from "@/lib/seo";
 import { metadata as root } from "./layout";
@@ -21,11 +20,9 @@ export default async function Page() {
           __html: graph(appJsonLd(tag), siteJsonLd(), makerJsonLd()),
         }}
       />
-      <Home
-        tag={tag}
-        download={downloadFor(tag)}
-        nav={<Nav tag={tag} withDoors={false} />}
-      />
+      <style dangerouslySetInnerHTML={{ __html: placement }} />
+      <script dangerouslySetInnerHTML={{ __html: fit }} />
+      <Home tag={tag} />
     </>
   );
 }

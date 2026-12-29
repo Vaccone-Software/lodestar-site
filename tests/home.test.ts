@@ -1,10 +1,11 @@
-// The homepage's arithmetic and words: the mark's geometry, the wall round
-// the launcher, the eight features in the copy voice, and keys drawn as
+// The homepage's arithmetic and words: the mark's geometry, the wall of
+// tiles, the eight features in the copy voice, and keys drawn as
 // typed. Pure functions, so no browser and no build.
 
 import { describe, expect, test } from "bun:test";
 import { band, legend } from "@/components/Key";
-import { tiles, type Frame } from "@/components/home/wall";
+import { kiln } from "@/components/home/kiln";
+import { doors } from "@/data/doors";
 import { features, headline, subline } from "@/data/home";
 import { faces, parseHex, toHex } from "@/lib/mark";
 
@@ -21,74 +22,42 @@ describe("the mark", () => {
   });
 });
 
-// The frames the launcher and the doors make, as the page lays them: a
-// 1920 by 1080 window has room for the eight round the bar's row; a 1440 by
-// 900 one is too short, and they stand in two rows beneath it.
-const around: Frame = {
-  width: 1920,
-  height: 992,
-  top: 181,
-  bottom: 811,
-  left: 286,
-  door: 300,
-  bar: 610,
-  barWidth: 700,
-  right: 1334,
-  mode: "around",
-};
-const below: Frame = {
-  width: 1440,
-  height: 1118,
-  top: 32,
-  bottom: 662,
-  left: 46,
-  door: 300,
-  bar: 370,
-  barWidth: 700,
-  right: 1094,
-  mode: "below",
-};
+// The wall as the render lays it: wide for a laptop, tall for a phone. The
+// page sets its words by these same numbers, so they are checked here.
+for (const name of ["desk", "phone"] as const) {
+  describe(`the wall, ${name}`, () => {
+    const layout = kiln[name];
+    const named = (kind: string) =>
+      layout.tiles.filter((t) => t.kind === kind).map((t) => t.id);
 
-for (const frame of [around, below]) {
-  describe(`the wall, ${frame.mode} the bar`, () => {
-    const wall = tiles(frame);
-
-    test("names each of the eight once, in order", () => {
-      const named = wall.filter((t) => t.feature);
-      const order =
-        frame.mode === "around"
-          ? named
-          : [...named].sort((p, q) => p.y - q.y || p.x - q.x);
-      expect(order.map((t) => t.feature!.id).sort()).toEqual(
-        features.map((f) => f.id).sort(),
-      );
-      expect(named).toHaveLength(8);
+    test("has one middle tile, the four doors and the eight", () => {
+      expect(named("panel")).toEqual(["panel"]);
+      expect(named("door").sort()).toEqual(doors.map((d) => d.slug).sort());
+      expect(named("feature").sort()).toEqual(features.map((f) => f.id).sort());
     });
 
-    test("keeps a clear gap round the launcher and the doors", () => {
-      const row = {
-        x0: frame.left,
-        x1: frame.right + frame.door,
-        y0: frame.top,
-        y1: frame.bottom,
-      };
-      for (const t of wall) {
-        const across = t.x < row.x1 + 24 && t.x + t.w > row.x0 - 24;
-        const down = t.y < row.y1 + 24 && t.y + t.h > row.y0 - 24;
-        expect(across && down).toBe(false);
+    test("no tile stands on another, and none leaves the wall", () => {
+      for (const [i, a] of layout.tiles.entries()) {
+        expect(a.x).toBeGreaterThanOrEqual(0);
+        expect(a.y).toBeGreaterThanOrEqual(0);
+        expect(a.x + a.w).toBeLessThanOrEqual(layout.w);
+        expect(a.y + a.h).toBeLessThanOrEqual(layout.h);
+        for (const b of layout.tiles.slice(i + 1)) {
+          const apart =
+            a.x + a.w <= b.x + 1e-9 ||
+            b.x + b.w <= a.x + 1e-9 ||
+            a.y + a.h <= b.y + 1e-9 ||
+            b.y + b.h <= a.y + 1e-9;
+          expect(apart).toBe(true);
+        }
       }
     });
 
-    test("a named window shows enough of itself to be read", () => {
-      for (const t of wall.filter((t) => t.feature)) {
-        expect(
-          Math.min(t.y + t.h, frame.height) - Math.max(t.y, 0),
-        ).toBeGreaterThanOrEqual(112);
-      }
-    });
-
-    test("draws the same wall for the same frame", () => {
-      expect(JSON.stringify(tiles(frame))).toBe(JSON.stringify(wall));
+    test("the mark stands on the middle tile", () => {
+      const panel = layout.tiles.find((t) => t.id === "panel")!;
+      expect(layout.star.x).toBeGreaterThan(panel.x);
+      expect(layout.star.x).toBeLessThan(panel.x + panel.w);
+      expect(layout.star.y - layout.star.r).toBeGreaterThan(panel.y);
     });
   });
 }

@@ -1,0 +1,258 @@
+{
+  "desk": {
+    "w": 16,
+    "h": 10,
+    "tiles": [
+      {
+        "id": "panel",
+        "kind": "panel",
+        "x": 5,
+        "y": 2.4,
+        "w": 6,
+        "h": 5.2,
+        "glaze": "night"
+      },
+      {
+        "id": "write",
+        "kind": "door",
+        "x": 1,
+        "y": 2.4,
+        "w": 4,
+        "h": 2.6,
+        "glaze": "clay"
+      },
+      {
+        "id": "switch",
+        "kind": "door",
+        "x": 11,
+        "y": 2.4,
+        "w": 4,
+        "h": 2.6,
+        "glaze": "clay"
+      },
+      {
+        "id": "keep",
+        "kind": "door",
+        "x": 1,
+        "y": 5,
+        "w": 4,
+        "h": 2.6,
+        "glaze": "clay"
+      },
+      {
+        "id": "speak",
+        "kind": "door",
+        "x": 11,
+        "y": 5,
+        "w": 4,
+        "h": 2.6,
+        "glaze": "clay"
+      },
+      {
+        "id": "layouts",
+        "kind": "feature",
+        "x": 1,
+        "y": 1,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "terra"
+      },
+      {
+        "id": "menus",
+        "kind": "feature",
+        "x": 4.5,
+        "y": 1,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "dark"
+      },
+      {
+        "id": "browser",
+        "kind": "feature",
+        "x": 8,
+        "y": 1,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "dark"
+      },
+      {
+        "id": "click",
+        "kind": "feature",
+        "x": 11.5,
+        "y": 1,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "terra"
+      },
+      {
+        "id": "select",
+        "kind": "feature",
+        "x": 1,
+        "y": 7.6,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "dark"
+      },
+      {
+        "id": "meetings",
+        "kind": "feature",
+        "x": 4.5,
+        "y": 7.6,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "terra"
+      },
+      {
+        "id": "coach",
+        "kind": "feature",
+        "x": 8,
+        "y": 7.6,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "terra"
+      },
+      {
+        "id": "health",
+        "kind": "feature",
+        "x": 11.5,
+        "y": 7.6,
+        "w": 3.5,
+        "h": 1.4,
+        "glaze": "dark"
+      }
+    ],
+    "star": {
+      "x": 8,
+      "y": 3.3,
+      "r": 0.78
+    }
+  },
+  "phone": {
+    "w": 6,
+    "h": 36.2,
+    "tiles": [
+      {
+        "id": "panel",
+        "kind": "panel",
+        "x": 0.25,
+        "y": 0.9,
+        "w": 5.5,
+        "h": 7.3,
+        "glaze": "night"
+      },
+      {
+        "id": "write",
+        "kind": "door",
+        "x": 0.25,
+        "y": 8.2,
+        "w": 5.5,
+        "h": 4.3,
+        "glaze": "clay"
+      },
+      {
+        "id": "switch",
+        "kind": "door",
+        "x": 0.25,
+        "y": 12.5,
+        "w": 5.5,
+        "h": 4.3,
+        "glaze": "clay"
+      },
+      {
+        "id": "keep",
+        "kind": "door",
+        "x": 0.25,
+        "y": 16.8,
+        "w": 5.5,
+        "h": 4.3,
+        "glaze": "clay"
+      },
+      {
+        "id": "speak",
+        "kind": "door",
+        "x": 0.25,
+        "y": 21.1,
+        "w": 5.5,
+        "h": 4.3,
+        "glaze": "clay"
+      },
+      {
+        "id": "layouts",
+        "kind": "feature",
+        "x": 0.25,
+        "y": 25.400000000000002,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "terra"
+      },
+      {
+        "id": "menus",
+        "kind": "feature",
+        "x": 3.0,
+        "y": 25.400000000000002,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "dark"
+      },
+      {
+        "id": "browser",
+        "kind": "feature",
+        "x": 0.25,
+        "y": 27.700000000000003,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "dark"
+      },
+      {
+        "id": "click",
+        "kind": "feature",
+        "x": 3.0,
+        "y": 27.700000000000003,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "terra"
+      },
+      {
+        "id": "select",
+        "kind": "feature",
+        "x": 0.25,
+        "y": 30.000000000000004,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "terra"
+      },
+      {
+        "id": "meetings",
+        "kind": "feature",
+        "x": 3.0,
+        "y": 30.000000000000004,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "dark"
+      },
+      {
+        "id": "coach",
+        "kind": "feature",
+        "x": 0.25,
+        "y": 32.300000000000004,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "dark"
+      },
+      {
+        "id": "health",
+        "kind": "feature",
+        "x": 3.0,
+        "y": 32.300000000000004,
+        "w": 2.75,
+        "h": 2.3,
+        "glaze": "terra"
+      }
+    ],
+    "star": {
+      "x": 3,
+      "y": 2.3,
+      "r": 0.78
+    }
+  }
+}
