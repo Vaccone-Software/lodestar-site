@@ -24,9 +24,10 @@ export const kiln = data as { desk: Layout; phone: Layout };
 
 /** One grid unit in points, as each layout is drawn before it is scaled. */
 export const unit = { desk: 94.5, phone: 65 } as const;
-/** Where the tall wall takes over: a narrow window, or one too square to
-    show the doors either side of the middle tile. */
-export const tall = "(max-width: 899px), (max-aspect-ratio: 142/100)";
+/** Where the tall wall takes over: a narrow window, or one taller than it
+    is wide. Home.module.css repeats it, and so does `fit`, in numbers: a
+    media query can still hold its old answer while a window is resizing. */
+export const tall = "(max-width: 959px), (max-aspect-ratio: 9/10)";
 
 const place = (layout: Layout, u: number) =>
   layout.tiles
@@ -43,10 +44,13 @@ const { desk, phone } = kiln;
 export const placement = `${place(desk, unit.desk)}@media ${tall}{${place(phone, unit.phone)}}`;
 
 // The wall is drawn at one size and scaled to the window, before the first
-// paint, so nothing moves when the page wakes. Wide, it covers the window
-// and keeps the rows that carry words on screen; tall, it is as wide as
-// the window, and no wider than a large phone. The scale is written in a
-// sheet of its own, so React finds the page as it rendered it.
-export const fit = `(function(){var m=matchMedia("${tall}"),r=document.documentElement,s=document.head.appendChild(document.createElement("style"));function f(){var w=r.clientWidth,h=innerHeight;s.textContent=":root{--z:"+(m.matches?Math.min(w,560)/${
+// paint, so nothing moves when the page wakes. Wide, the tiles that carry
+// words fill the window's width, with a margin of plain tiles once there
+// is room for one, and never stand taller than the window; the wall is
+// drawn well past them on every side, so it covers a square window as it
+// does a broad one. Tall, it is as wide as the window, and no wider than a
+// large phone. The scale is written in a sheet of its own, so React finds
+// the page as it rendered it.
+export const fit = `(function(){var r=document.documentElement,s=document.head.appendChild(document.createElement("style"));function f(){var w=r.clientWidth,h=innerHeight;s.textContent=":root{--z:"+(innerWidth<960||innerWidth/h<=0.9?Math.min(w,560)/${
   phone.w * unit.phone
-}:Math.min(Math.max(w/${desk.w * unit.desk},h/${desk.h * unit.desk}),h/${8.2 * unit.desk}))+"}"}f();addEventListener("resize",f)})()`;
+}:Math.min(Math.max(w/${15 * unit.desk},Math.min(w/${14.2 * unit.desk},1)),h/${8.2 * unit.desk}))+"}"}f();addEventListener("resize",f)})()`;

@@ -213,7 +213,7 @@
   --dim: #f3d9cc;
 }
 
-@media (max-width: 899px), (max-aspect-ratio: 142/100) {
+@media (max-width: 959px), (max-aspect-ratio: 9/10) {
   .room {
     position: static;
     display: block;

@@ -1,13 +1,13 @@
 {
   "desk": {
     "w": 16,
-    "h": 10,
+    "h": 16,
     "tiles": [
       {
         "id": "panel",
         "kind": "panel",
         "x": 5,
-        "y": 2.4,
+        "y": 5.4,
         "w": 6,
         "h": 5.2,
         "glaze": "night"
@@ -16,7 +16,7 @@
         "id": "write",
         "kind": "door",
         "x": 1,
-        "y": 2.4,
+        "y": 5.4,
         "w": 4,
         "h": 2.6,
         "glaze": "clay"
@@ -25,7 +25,7 @@
         "id": "switch",
         "kind": "door",
         "x": 11,
-        "y": 2.4,
+        "y": 5.4,
         "w": 4,
         "h": 2.6,
         "glaze": "clay"
@@ -34,7 +34,7 @@
         "id": "keep",
         "kind": "door",
         "x": 1,
-        "y": 5,
+        "y": 8,
         "w": 4,
         "h": 2.6,
         "glaze": "clay"
@@ -43,7 +43,7 @@
         "id": "speak",
         "kind": "door",
         "x": 11,
-        "y": 5,
+        "y": 8,
         "w": 4,
         "h": 2.6,
         "glaze": "clay"
@@ -52,7 +52,7 @@
         "id": "layouts",
         "kind": "feature",
         "x": 1,
-        "y": 1,
+        "y": 4,
         "w": 3.5,
         "h": 1.4,
         "glaze": "terra"
@@ -61,7 +61,7 @@
         "id": "menus",
         "kind": "feature",
         "x": 4.5,
-        "y": 1,
+        "y": 4,
         "w": 3.5,
         "h": 1.4,
         "glaze": "dark"
@@ -70,7 +70,7 @@
         "id": "browser",
         "kind": "feature",
         "x": 8,
-        "y": 1,
+        "y": 4,
         "w": 3.5,
         "h": 1.4,
         "glaze": "dark"
@@ -79,7 +79,7 @@
         "id": "click",
         "kind": "feature",
         "x": 11.5,
-        "y": 1,
+        "y": 4,
         "w": 3.5,
         "h": 1.4,
         "glaze": "terra"
@@ -88,7 +88,7 @@
         "id": "select",
         "kind": "feature",
         "x": 1,
-        "y": 7.6,
+        "y": 10.6,
         "w": 3.5,
         "h": 1.4,
         "glaze": "dark"
@@ -97,7 +97,7 @@
         "id": "meetings",
         "kind": "feature",
         "x": 4.5,
-        "y": 7.6,
+        "y": 10.6,
         "w": 3.5,
         "h": 1.4,
         "glaze": "terra"
@@ -106,7 +106,7 @@
         "id": "coach",
         "kind": "feature",
         "x": 8,
-        "y": 7.6,
+        "y": 10.6,
         "w": 3.5,
         "h": 1.4,
         "glaze": "terra"
@@ -115,7 +115,7 @@
         "id": "health",
         "kind": "feature",
         "x": 11.5,
-        "y": 7.6,
+        "y": 10.6,
         "w": 3.5,
         "h": 1.4,
         "glaze": "dark"
@@ -123,7 +123,7 @@
     ],
     "star": {
       "x": 8,
-      "y": 3.3,
+      "y": 6.3,
       "r": 0.78
     }
   },

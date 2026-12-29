@@ -49,9 +49,15 @@ def desk():
             fill.append((x, yy, 2, hh, g))
         for (yy, hh, g) in [(1, 3, "dark"), (4, 2.5, "dark"), (6.5, 2.5, "gloss")]:
             fill.append((x - 2 if x < 0 else x + 2, yy, 2, hh, g))
+    run(-2.5, 18, -2.2, 1, [2, 3, 1.5, 2.5, 1, 3, 2, 1.5, 2.5], ["dark", "dark", "terra", "dark", "gloss", "dark", "dark", "gloss", "dark"])
+    run(-2, 18, -3.4, 1.2, [3.5, 2, 2.5, 1.5, 3, 2, 1.5, 3], ["dark", "gloss", "dark", "dark", "dark", "terra", "dark", "gloss"])
+    run(-2, 18, 11.2, 1, [1.5, 2.5, 3, 2, 1, 2.5, 3, 1.5, 2], ["gloss", "dark", "dark", "terra", "dark", "dark", "gloss", "dark", "dark"])
+    run(-2.5, 18, 12.2, 1.2, [3, 2.5, 2, 3.5, 1.5, 2, 3, 2], ["dark", "dark", "gloss", "dark", "dark", "terra", "dark", "dark"])
     for i, (x, y, w, h, g) in enumerate(fill):
         t.append(dict(id=f"fill{i}", kind="fill", x=x, y=y, w=w, h=h, glaze=g))
-    return W, H, t, dict(x=8, y=3.3, r=0.78)
+    for tile in t:
+        tile["y"] += 3
+    return W, 16, t, dict(x=8, y=6.3, r=0.78)
 
 def phone():
     W = 6
