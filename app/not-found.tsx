@@ -1,6 +1,7 @@
 import EscHome from "@/components/EscHome";
 import Foot from "@/components/Foot";
 import Key from "@/components/Key";
+import { Fill, bricks, h1, label, lede, pad, wall } from "@/components/Kiln";
 import Nav from "@/components/Nav";
 import { stableRelease } from "@/lib/server/stable";
 
@@ -9,31 +10,29 @@ import { stableRelease } from "@/lib/server/stable";
 export default async function NotFound() {
   const { tag } = await stableRelease();
   return (
-    <>
+    <div className={wall}>
       <Nav tag={tag} />
-      <EscHome />
-      <main
-        id="main"
-        className="mx-auto flex min-h-[70svh] max-w-[720px] flex-col justify-center px-4 md:px-6"
-      >
-        <p className="text-dim text-[13px] font-semibold">
-          404 · No such destination
-        </p>
-        <h1 className="font-display mt-3 text-[clamp(2.2rem,5vw,3.25rem)] leading-[1.04] font-bold tracking-[-0.03em]">
-          Nothing is named that
-        </h1>
-        <p className="text-dim mt-4 max-w-[46ch] text-[18px] leading-[1.5]">
-          Every surface in Lodestar answers the same key when a place does not
-          exist. The page does too.
-        </p>
-        <a
-          href="/"
-          className="text-dim hover:text-ink mt-8 inline-flex items-center gap-3 text-[16px]"
+      <main id="main" className={bricks}>
+        <EscHome />
+        <section
+          className={`tile ${pad} col-span-12 flex flex-col justify-center lg:col-span-8`}
         >
-          <Key lit>esc</Key> goes home
-        </a>
+          <p className={label}>404 · No such destination</p>
+          <h1 className={`${h1} mt-4`}>Nothing is named that</h1>
+          <p className={`${lede} mt-5 max-w-[46ch]`}>
+            Every surface in Lodestar answers the same key when a place does not
+            exist. The page does too.
+          </p>
+          <a
+            href="/"
+            className="text-dim hover:text-ink mt-9 inline-flex items-center gap-3 self-start text-[16px]"
+          >
+            <Key lit>esc</Key> goes home
+          </a>
+        </section>
+        <Fill course="tall" terra="b" className="col-span-4" />
       </main>
-      <Foot className="mx-auto max-w-[720px] px-4 pb-8 md:px-6" />
-    </>
+      <Foot />
+    </div>
   );
 }

@@ -4,7 +4,8 @@ import Foot from "@/components/Foot";
 import Nav from "@/components/Nav";
 import GuideScene from "@/components/GuideScene";
 import { Keys as KeyCaps, StarNote } from "@/components/Key";
-import Options from "@/components/Options";
+import { bricks, h1, h2, label, lede, pad, wall } from "@/components/Kiln";
+import Options, { hasOptions } from "@/components/Options";
 import Permalink from "@/components/Permalink";
 import { guide, type Lesson } from "@/data/guide";
 import { doors } from "@/data/doors";
@@ -94,11 +95,24 @@ function spoken(keys: string[]): string {
   return `${first.charAt(0).toUpperCase() + first.slice(1)}, then ${rest.join(", then ")}`;
 }
 
-function LessonBlock({ lesson, n }: { lesson: Lesson; n: string }) {
+// A lesson is two tiles: what it says, and the scene or table that shows
+// it. They trade sides down the page; a phone reads the words first.
+function LessonBlock({
+  lesson,
+  n,
+  flip,
+}: {
+  lesson: Lesson;
+  n: string;
+  flip: boolean;
+}) {
   return (
-    <li className="border-hairline grid items-start gap-x-14 gap-y-7 border-t py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div id={anchor(lesson.title)} className="scroll-mt-24">
-        <p className="text-faint flex items-center text-[13px] font-medium tabular-nums">
+    <li className={`${bricks} col-span-12`}>
+      <div
+        id={anchor(lesson.title)}
+        className={`tile ${pad} col-span-12 scroll-mt-4 lg:col-span-5 ${flip ? "lg:order-2" : ""}`}
+      >
+        <p className="text-dim flex items-center text-[13px] font-medium tabular-nums">
           <span>{n}</span>
           {lesson.hidden ? (
             <span className="text-dim ml-3 rounded-[var(--control)] px-2 py-0.5 shadow-[inset_0_0_0_0.5px_currentColor]">
@@ -107,25 +121,27 @@ function LessonBlock({ lesson, n }: { lesson: Lesson; n: string }) {
           ) : null}
           <Permalink anchor={anchor(lesson.title)} />
         </p>
-        <h3 className="font-display text-ink mt-3 text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.1] font-bold tracking-[-0.02em]">
+        <h3 className="font-display text-ink mt-4 text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-balance">
           {lesson.title}
         </h3>
         {lesson.keys.length ? (
-          <div className="mt-4">
+          <div className="mt-5">
             <KeyCaps keys={lesson.keys} />
           </div>
         ) : null}
-        <p className="text-dim mt-4 max-w-[46ch] text-[16px] leading-[1.6]">
+        <p className="text-dim mt-5 max-w-[46ch] text-[16px] leading-[1.6]">
           {lesson.rule}
         </p>
       </div>
-      <div>
+      <div
+        className={`tile night col-span-12 flex flex-col justify-center p-4 md:p-7 lg:col-span-7 ${flip ? "lg:order-1" : ""}`}
+      >
         {lesson.table ? (
-          <dl className="pane grid p-2">
+          <dl className="grid">
             {lesson.table.map(([keys, meaning]) => (
               <div
                 key={keys}
-                className="border-hairline grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-b px-3 py-3 last:border-b-0"
+                className="border-hairline grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-b px-2 py-3 last:border-b-0"
               >
                 <dt className="text-ink text-[13px] font-semibold">{keys}</dt>
                 <dd className="text-dim text-[16px] leading-[1.5]">
@@ -182,64 +198,67 @@ export default async function Page({
     ]),
     makerJsonLd(),
   );
-  // A section's name, said once, at the meta size in quiet ink: the page's
+  // A section's name, said once, on a low tile of its own: the page's
   // order is already its reading order, so it wears no number.
-  const section = (_n: string, label: string) => (
-    <p className="text-dim text-[13px] font-semibold">{label}</p>
+  const section = (name: string) => (
+    <p className={`tile ${label} col-span-12 px-6 py-4 md:px-9 xl:px-11`}>
+      {name}
+    </p>
   );
-  const h2 =
-    "font-display text-ink mt-2 max-w-[18ch] text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.06] font-bold tracking-[-0.025em]";
+  const settings = hasOptions(page.options);
+  const step =
+    "tile flex min-h-[88px] items-center px-6 py-5 md:px-9 xl:px-11 font-display text-[21px] font-semibold tracking-[-0.01em] text-dim hover:text-ink transition-colors";
   return (
-    <>
+    <div className={wall}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
       <Nav tag={tag} current="guide" />
-      <main
-        id="main"
-        className="mx-auto max-w-[1240px] px-4 pt-10 pb-16 md:px-7"
-      >
-        <p className="text-dim text-[13px] font-medium tabular-nums">
-          <a
-            href="/guide"
-            className="text-ink hover:text-dim transition-colors"
-          >
-            Guide
-          </a>
-          <span className="mx-2">·</span>
-          {String(index + 1).padStart(2, "0")} of {guide.length}
-          {door ? (
-            <>
-              <span className="mx-2">·</span>
-              <a
-                href={`/${door.slug}`}
-                className="hover:text-ink transition-colors"
-              >
-                Part of {door.name}
-              </a>
-            </>
-          ) : null}
-        </p>
-        <h1 className="font-display mt-3 text-[clamp(38px,5vw,60px)] leading-[1.02] font-bold tracking-[-0.03em]">
-          {page.name}
-        </h1>
-        <p className="text-dim mt-4 max-w-[52ch] text-[18px] leading-[1.5]">
-          {page.blurb}
-        </p>
-        <StarNote className="mt-4" />
+      <main id="main" className={bricks}>
+        <section
+          className={`tile ${pad} col-span-12 flex flex-col justify-center lg:col-span-5`}
+        >
+          <p className="text-dim text-[13px] font-medium tabular-nums">
+            <a
+              href="/guide"
+              className="text-ink hover:text-dim transition-colors"
+            >
+              Guide
+            </a>
+            <span className="mx-2">·</span>
+            {String(index + 1).padStart(2, "0")} of {guide.length}
+            {door ? (
+              <>
+                <span className="mx-2">·</span>
+                <a
+                  href={`/${door.slug}`}
+                  className="hover:text-ink transition-colors"
+                >
+                  Part of {door.name}
+                </a>
+              </>
+            ) : null}
+          </p>
+          <h1 className={`${h1} mt-4`}>{page.name}</h1>
+          <p className={`${lede} mt-5 max-w-[52ch]`}>{page.blurb}</p>
+          <StarNote className="mt-4" />
+        </section>
 
         {/* At a glance: every lesson on the page, with its keys, one line
             each, for the hand that only needs reminding. */}
-        <nav aria-label="Lessons" className="pane mt-10 p-2">
-          <ol className="grid gap-0.5 md:grid-cols-2">
+        <nav
+          aria-label="Lessons"
+          className="tile night col-span-12 flex flex-col justify-center p-3 md:p-5 lg:col-span-7"
+        >
+          <ol className="grid gap-0.5 xl:grid-cols-2">
             {lessons.map((lesson, i) => (
               <li key={lesson.title}>
                 <a
                   href={`#${anchor(lesson.title)}`}
-                  className="hover:bg-raised grid min-h-[48px] grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-[10px] px-3 py-2 transition-colors"
+                  className="grid min-h-[48px] grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-[var(--control)] px-3 py-2 transition-colors hover:bg-black/25"
                 >
-                  <span className="text-faint text-[13px] font-medium tabular-nums">
+                  <span className="text-dim text-[13px] font-medium tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-[16px] leading-snug">
@@ -254,37 +273,40 @@ export default async function Page({
           </ol>
         </nav>
 
-        <section className="mt-14">
-          {section("01", "The first minute")}
-          <ol className="mt-4">
-            <LessonBlock lesson={page.first} n="01" />
+        <section className={`${bricks} col-span-12`}>
+          {section("The first minute")}
+          <ol className={`${bricks} col-span-12`}>
+            <LessonBlock lesson={page.first} n="01" flip={false} />
           </ol>
         </section>
 
-        <section className="mt-10">
-          {section("02", "When you are ready")}
-          <ol className="mt-4">
+        <section className={`${bricks} col-span-12`}>
+          {section("When you are ready")}
+          <ol className={`${bricks} col-span-12`}>
             {page.ready.map((lesson, i) => (
               <LessonBlock
                 key={lesson.title}
                 lesson={lesson}
                 n={String(i + 2).padStart(2, "0")}
+                flip={i % 2 === 0}
               />
             ))}
           </ol>
         </section>
 
-        <section className="border-hairline mt-10 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div>
-            {section("03", "The fine print")}
-            <h2 className={h2}>What nobody finds by pressing keys</h2>
+        <section className={`${bricks} col-span-12`}>
+          <div className={`tile ${pad} col-span-12 lg:col-span-5`}>
+            <p className={label}>The fine print</p>
+            <h2 className={`${h2} mt-3 max-w-[18ch]`}>
+              What nobody finds by pressing keys
+            </h2>
           </div>
-          <div>
-            <ul className="border-hairline border-t">
+          <div className={`tile night ${pad} col-span-12 lg:col-span-7`}>
+            <ul className="max-w-[68ch]">
               {page.finePrint.map((line) => (
                 <li
                   key={line}
-                  className="border-hairline text-dim border-b py-3.5 text-[16px] leading-[1.6]"
+                  className="border-hairline text-dim border-b py-3.5 text-[16px] leading-[1.6] first:pt-0 last:border-b-0 last:pb-0"
                 >
                   {line}
                 </li>
@@ -293,52 +315,62 @@ export default async function Page({
           </div>
         </section>
 
-        <section className="border-hairline mt-10 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div>
-            {section("04", "Why")}
-            <h2 className={h2}>Why it works this way</h2>
+        <section className={`${bricks} col-span-12`}>
+          <div className={`tile terra ${pad} col-span-12 lg:col-span-4`}>
+            <p className={label}>Why</p>
+            <h2 className={`${h2} mt-3 max-w-[18ch]`}>Why it works this way</h2>
           </div>
-          <div>
-            <p className="text-dim max-w-[60ch] text-[17px] leading-[1.6]">
+          <div className={`tile night ${pad} col-span-12 lg:col-span-8`}>
+            <p className="text-dim max-w-[68ch] text-[17px] leading-[1.65]">
               {page.why}
             </p>
           </div>
         </section>
 
-        <section className="border-hairline mt-10 border-t pt-10">
-          <div>
-            {section("05", "Settings")}
-            <h2 className={h2}>The settings behind this page</h2>
-            <p className="text-dim mt-3 max-w-[60ch] text-[16px] leading-[1.6]">
+        <section className={`${bricks} col-span-12`}>
+          <div
+            className={`tile ${pad} col-span-12 ${settings ? "lg:col-span-4" : ""}`}
+          >
+            <p className={label}>Settings</p>
+            <h2 className={`${h2} mt-3 max-w-[18ch]`}>
+              The settings behind this page
+            </h2>
+            <p className="text-dim mt-4 max-w-[60ch] text-[16px] leading-[1.6]">
               Read from the schema Lodestar itself emits. The settings window
               shows the same rows, and each wears the path it writes.
             </p>
           </div>
-          <Options keys={page.options} />
+          <Options keys={page.options} className="col-span-12 lg:col-span-8" />
         </section>
 
-        <nav className="mt-14 flex items-baseline justify-between text-[16px] font-medium">
+        <nav aria-label="Guide pages" className={`${bricks} col-span-12`}>
           {prev ? (
-            <a href={`/guide/${prev.slug}`} className="text-dim hover:text-ink">
+            <a href={`/guide/${prev.slug}`} className={`${step} col-span-6`}>
               ← {prev.name}
             </a>
           ) : (
-            <a href="/guide" className="text-dim hover:text-ink">
+            <a href="/guide" className={`${step} col-span-6`}>
               ← Guide
             </a>
           )}
           {next ? (
-            <a href={`/guide/${next.slug}`} className="text-dim hover:text-ink">
+            <a
+              href={`/guide/${next.slug}`}
+              className={`${step} col-span-6 justify-end text-right`}
+            >
               {next.name} →
             </a>
           ) : (
-            <a href="/guide" className="text-dim hover:text-ink">
+            <a
+              href="/guide"
+              className={`${step} col-span-6 justify-end text-right`}
+            >
               Guide →
             </a>
           )}
         </nav>
-        <Foot className="border-hairline mt-10 border-t pt-6" />
       </main>
-    </>
+      <Foot />
+    </div>
   );
 }

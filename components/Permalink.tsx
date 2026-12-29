@@ -23,7 +23,7 @@ export default function Permalink({ anchor }: { anchor: string }) {
           })
           .catch(() => {});
       }}
-      className="text-faint hover:text-ink ml-3 inline-flex items-baseline gap-1.5 text-[13px] font-medium transition-colors"
+      className="text-dim hover:text-ink ml-3 inline-flex items-baseline gap-1.5 text-[13px] font-medium transition-colors"
       aria-label="Copy a link to this lesson"
       title="Copy a link to this lesson"
     >

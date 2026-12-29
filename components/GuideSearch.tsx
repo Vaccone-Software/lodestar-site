@@ -84,25 +84,23 @@ export default function GuideSearch() {
         )}
       </label>
       {q ? (
-        <ul className="pane mt-4 grid gap-0.5 p-2">
+        <ul className="well mt-3 grid gap-0.5 p-2">
           {hits.map((h) => (
             <li key={`${h.slug}-${h.title}`}>
               <a
                 href={`/guide/${h.slug}#${anchor(h.title)}`}
-                className="hover:bg-raised block rounded-[10px] px-4 py-4 transition-colors"
+                className="hover:bg-raised block rounded-[var(--control)] px-4 py-4 transition-colors"
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-dim text-[13px] font-medium">
                     {h.page}
                   </span>
                   {h.hidden ? (
-                    <span className="text-faint text-[13px]">
-                      Few know this
-                    </span>
+                    <span className="text-dim text-[13px]">Few know this</span>
                   ) : null}
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span className="text-ink text-[18px] font-semibold tracking-[-0.01em]">
+                  <span className="text-ink font-display text-[19px] font-semibold tracking-[-0.01em]">
                     {h.title}
                   </span>
                   {h.keys.length ? <KeyCaps keys={h.keys} /> : null}

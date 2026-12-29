@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Key from "@/components/Key";
+import { Fill, bricks, h2, label, pad } from "@/components/Kiln";
 import { parseReleases, releasesUrl, type Release } from "@/lib/releases";
 
 /* The notes arrive hard-wrapped at the width they were written at.
@@ -93,7 +94,7 @@ function group(releases: Release[]): Series[] {
 
 function Body({ release }: { release: Release }) {
   return (
-    <div className="text-dim max-w-[65ch] space-y-4 text-[16px] leading-[1.6]">
+    <div className="text-dim max-w-[68ch] space-y-4 text-[16px] leading-[1.65]">
       {split(release).body.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
       ))}
@@ -114,50 +115,54 @@ export default function Releases({ fallback }: { fallback: Release[] }) {
   }, []);
   const series = group(items);
   return (
-    <div className="space-y-20">
+    <div className={`${bricks} col-span-12`}>
       {series.map((s) => {
         const lead = s.opener ?? s.newest;
         const patches = s.patches.filter((p) => p.tag !== lead.tag);
         return (
-          <section key={s.key}>
+          <section key={s.key} className={`${bricks} col-span-12`}>
             {/* The series: its version on a key, its kind and day in quiet
-                ink, then the tagline of the release that opened it. */}
-            <div className="text-dim flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
-              <Key>{s.key}</Key>
-              <span>
-                {s.kind === "major" ? "Major" : "Minor"} · {shown(lead.date)}
-              </span>
-            </div>
-            <h2 className="font-display text-ink mt-4 max-w-[26ch] text-[clamp(1.5rem,3vw,2rem)] leading-[1.12] font-bold tracking-[-0.02em] text-balance">
-              {heading(lead)}
-            </h2>
-            <div className="mt-5">
-              <Body release={lead} />
+                ink, then the tagline of the release that opened it. Its
+                patches stand on the tile beside it. */}
+            <div
+              className={`tile night ${pad} col-span-12 ${patches.length > 0 ? "lg:col-span-7" : "lg:col-span-9"}`}
+            >
+              <div className="text-dim flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
+                <Key>{s.key}</Key>
+                <span>
+                  {s.kind === "major" ? "Major" : "Minor"} · {shown(lead.date)}
+                </span>
+              </div>
+              <h2 className={`${h2} text-ink mt-5 max-w-[26ch]`}>
+                {heading(lead)}
+              </h2>
+              <div className="mt-6">
+                <Body release={lead} />
+              </div>
             </div>
 
-            {patches.length > 0 && (
-              <div className="pane mt-10 px-2 py-2">
-                <p className="text-dim px-3 pt-2 pb-1 text-[13px] font-semibold">
+            {patches.length > 0 ? (
+              <div className="tile col-span-12 p-3 md:p-5 lg:col-span-5">
+                <p className={`${label} px-3 pt-3 pb-3`}>
                   {patches.length === 1
                     ? "One patch"
                     : `${patches.length} patches`}
                 </p>
                 <ul>
                   {patches.map((patch) => (
-                    <li
-                      key={patch.tag}
-                      className="border-hairline border-b last:border-b-0"
-                    >
+                    <li key={patch.tag} className="border-hairline border-t">
                       <details className="group">
-                        <summary className="hover:bg-raised/60 flex cursor-pointer list-none items-center gap-4 rounded-[10px] px-3 py-3 [&::-webkit-details-marker]:hidden">
+                        <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[var(--control)] px-3 py-3 hover:bg-black/20 [&::-webkit-details-marker]:hidden">
                           <span className="w-[4.5rem] shrink-0">
                             <Key quiet>{patch.tag.replace(/^v/, "")}</Key>
                           </span>
-                          <span className="text-ink flex-1 text-[16px] leading-snug font-medium">
-                            {heading(patch)}
-                          </span>
-                          <span className="text-dim hidden shrink-0 text-[13px] tabular-nums sm:inline">
-                            {shown(patch.date)}
+                          <span className="flex-1">
+                            <span className="text-ink block text-[16px] leading-snug font-medium">
+                              {heading(patch)}
+                            </span>
+                            <span className="text-dim mt-1 block text-[13px] tabular-nums">
+                              {shown(patch.date)}
+                            </span>
                           </span>
                           <span
                             className="text-dim text-[16px] leading-none group-open:rotate-90"
@@ -166,7 +171,7 @@ export default function Releases({ fallback }: { fallback: Release[] }) {
                             ›
                           </span>
                         </summary>
-                        <div className="px-3 pt-1 pb-6 sm:pl-[6.5rem]">
+                        <div className="px-3 pt-1 pb-6">
                           <Body release={patch} />
                         </div>
                       </details>
@@ -174,6 +179,8 @@ export default function Releases({ fallback }: { fallback: Release[] }) {
                   ))}
                 </ul>
               </div>
+            ) : (
+              <Fill course="pair" className="col-span-3" />
             )}
           </section>
         );

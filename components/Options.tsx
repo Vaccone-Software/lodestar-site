@@ -47,21 +47,33 @@ function example(path: string, node: Node): string {
   return `lodestar config set ${path} ${value}`;
 }
 
-export default function Options({ keys }: { keys: string[] }) {
+/** Whether any of a page's options is one the app has, so the page knows
+    if the tile below will stand. */
+export function hasOptions(keys: string[]): boolean {
+  return keys.some((k) => lookup(k));
+}
+
+export default function Options({
+  keys,
+  className = "",
+}: {
+  keys: string[];
+  className?: string;
+}) {
   const rows = keys.map((k) => [k, lookup(k)] as const).filter(([, n]) => n);
   if (rows.length === 0) return null;
   return (
-    <dl className="pane mt-6 grid p-2">
+    <dl className={`tile night grid p-3 md:p-5 ${className}`.trim()}>
       {rows.map(([path, node]) => (
         <div
           key={path}
-          className="border-hairline grid gap-x-8 gap-y-2 border-b px-3 py-5 last:border-b-0 lg:grid-cols-[18rem_1fr]"
+          className="border-hairline grid gap-x-8 gap-y-2 border-b px-3 py-5 last:border-b-0 xl:grid-cols-[17rem_1fr]"
         >
           <dt>
             <code className="text-ink font-mono text-[13px] font-medium">
               {path}
             </code>
-            <div className="text-faint mt-1 text-[13px]">
+            <div className="text-dim mt-1 text-[13px]">
               {typeOf(node!)}
               {node!.default !== undefined &&
               node!.default !== null &&
@@ -75,7 +87,7 @@ export default function Options({ keys }: { keys: string[] }) {
               {node!.description}
             </p>
             <code className="well text-dim mt-3 block px-3 py-2 font-mono text-[13px] break-all">
-              <span className="text-faint">$ </span>
+              <span className="text-dim">$ </span>
               {example(path, node!)}
             </code>
           </dd>

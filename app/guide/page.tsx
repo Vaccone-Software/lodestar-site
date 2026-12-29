@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Foot from "@/components/Foot";
 import GuideSearch from "@/components/GuideSearch";
+import { Fill, bricks, h1, h2, h3, lede, pad, wall } from "@/components/Kiln";
 import { StarNote } from "@/components/Key";
 import Nav from "@/components/Nav";
 import { doors } from "@/data/doors";
@@ -25,35 +26,43 @@ const byDoor: Record<string, string[]> = {
   speak: ["say"],
 };
 
-// A page of the guide, as a row in a pane: its name, what it covers, and
-// how much is in it. The row the pointer rests on stands on the key step.
-function Row({ page }: { page: GuidePage }) {
-  const n = guide.indexOf(page) + 1;
+// What a page of the guide holds, said under its name.
+function Counts({ page }: { page: GuidePage }) {
   const lessons = 1 + page.ready.length;
   const few = [page.first, ...page.ready].filter((l) => l.hidden).length;
   return (
-    <li>
+    <span className="text-dim mt-3 block text-[13px]">
+      {lessons} lessons
+      {few ? ` · ${few} few know` : ""}
+      {page.options.length ? ` · ${page.options.length} settings` : ""}
+    </span>
+  );
+}
+
+function number(page: GuidePage): string {
+  return String(guide.indexOf(page) + 1).padStart(2, "0");
+}
+
+// A page of the guide, as a row on its door's tile: its name, what it
+// covers, and how much is in it.
+function Row({ page }: { page: GuidePage }) {
+  return (
+    <li className="border-hairline border-t">
       <a
         href={`/guide/${page.slug}`}
-        className="hover:bg-raised grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 rounded-[10px] px-4 py-4 transition-colors"
+        className="group -mx-3 grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 rounded-[var(--control)] px-3 py-5 transition-colors hover:bg-black/20"
       >
-        <span className="text-faint text-[13px] font-medium tabular-nums">
-          {String(n).padStart(2, "0")}
+        <span className="text-dim text-[13px] font-medium tabular-nums">
+          {number(page)}
         </span>
         <span>
-          <span className="text-ink block text-[18px] font-semibold tracking-[-0.01em]">
-            {page.name}
-          </span>
-          <span className="text-dim mt-1 block text-[16px] leading-[1.45]">
+          <span className={`${h3} text-ink block`}>{page.name}</span>
+          <span className="text-dim mt-1.5 block text-[16px] leading-[1.45]">
             {page.blurb}
           </span>
-          <span className="text-faint mt-2 block text-[13px]">
-            {lessons} lessons
-            {few ? ` · ${few} few know` : ""}
-            {page.options.length ? ` · ${page.options.length} settings` : ""}
-          </span>
+          <Counts page={page} />
         </span>
-        <span aria-hidden="true" className="text-faint text-[16px]">
+        <span aria-hidden="true" className="text-dim text-[16px]">
           →
         </span>
       </a>
@@ -61,21 +70,22 @@ function Row({ page }: { page: GuidePage }) {
   );
 }
 
-/** The rows of one group, on one pane. */
-function Group({
-  pages,
-  className = "",
-}: {
-  pages: GuidePage[];
-  className?: string;
-}) {
-  return (
-    <ol className={`pane mt-3 grid gap-0.5 p-2 ${className}`.trim()}>
-      {pages.map((page) => (
-        <Row key={page.slug} page={page} />
-      ))}
-    </ol>
-  );
+// The doors trade the wide side, row by row, and the pages past the doors
+// are a tile each.
+const doorSpans = [
+  "lg:col-span-5",
+  "lg:col-span-7",
+  "lg:col-span-7",
+  "lg:col-span-5",
+];
+function restSpan(i: number, n: number): string {
+  const md = i === n - 1 && n % 2 === 1 ? "md:col-span-12" : "md:col-span-6";
+  const three = n % 2 === 1 && n >= 3;
+  if (three && i < 3) return `${md} lg:col-span-4`;
+  const k = three ? i - 3 : i;
+  return k % 4 === 0 || k % 4 === 3
+    ? `${md} lg:col-span-5`
+    : `${md} lg:col-span-7`;
 }
 
 export default async function GuideIndex() {
@@ -108,37 +118,37 @@ export default async function GuideIndex() {
     ]),
   );
   return (
-    <>
+    <div className={wall}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
       <Nav tag={tag} current="guide" />
-      <main
-        id="main"
-        className="mx-auto max-w-[1080px] px-4 pt-10 pb-16 md:px-7"
-      >
-        <h1 className="font-display max-w-[18ch] text-[clamp(36px,4.6vw,56px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance">
-          Everything Lodestar does, and the keys for it
-        </h1>
-        <p className="text-dim mt-5 max-w-[56ch] text-[18px] leading-[1.5]">
-          One page per destination. Each starts with the first minute, then the
-          lessons for when you are ready, the fine print nobody finds by
-          pressing keys, and the settings behind it.
-        </p>
-        <StarNote className="mt-4" />
+      <main id="main" className={bricks}>
+        <section className={`tile ${pad} col-span-12 lg:col-span-8`}>
+          <h1 className={`${h1} max-w-[18ch]`}>
+            Everything Lodestar does, and the keys for it
+          </h1>
+          <p className={`${lede} mt-6 max-w-[56ch]`}>
+            One page per destination. Each starts with the first minute, then
+            the lessons for when you are ready, the fine print nobody finds by
+            pressing keys, and the settings behind it.
+          </p>
+          <StarNote className="mt-4" />
+          <div className="mt-9 max-w-[720px]">
+            <GuideSearch />
+          </div>
+        </section>
+        <Fill course="tall" terra="b" className="col-span-4" />
 
-        <div className="mt-8 max-w-[720px]">
-          <GuideSearch />
-        </div>
-
-        <section className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2">
-          {doors.map((door) => (
-            <div key={door.slug}>
-              <div className="flex items-baseline justify-between px-1">
-                <h2 className="text-ink text-[18px] font-semibold">
-                  {door.name}
-                </h2>
+        <section className={`${bricks} col-span-12`}>
+          {doors.map((door, i) => (
+            <div
+              key={door.slug}
+              className={`tile ${pad} col-span-12 md:col-span-6 ${doorSpans[i % doorSpans.length]}`}
+            >
+              <div className="mb-5 flex items-baseline justify-between gap-4">
+                <h2 className={h2}>{door.name}</h2>
                 <a
                   href={`/${door.slug}`}
                   className="text-dim hover:text-ink text-[13px] transition-colors"
@@ -146,34 +156,65 @@ export default async function GuideIndex() {
                   The {door.name} page
                 </a>
               </div>
-              <Group
-                pages={byDoor[door.slug]
+              <ol>
+                {byDoor[door.slug]
                   .map((slug) => guide.find((p) => p.slug === slug))
-                  .filter((p): p is GuidePage => !!p)}
-              />
+                  .filter((p): p is GuidePage => !!p)
+                  .map((page) => (
+                    <Row key={page.slug} page={page} />
+                  ))}
+              </ol>
             </div>
           ))}
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-ink px-1 text-[18px] font-semibold">
-            Everything else
-          </h2>
-          <Group pages={rest} className="md:grid-cols-2" />
+        <section className={`${bricks} col-span-12`}>
+          <div className={`tile col-span-12 px-6 py-5 md:px-9 xl:px-11`}>
+            <h2 className={h2}>Everything else</h2>
+          </div>
+          <ol className={`${bricks} col-span-12`}>
+            {rest.map((page, i) => (
+              <li
+                key={page.slug}
+                className={`col-span-12 grid ${restSpan(i, rest.length)}`}
+              >
+                <a
+                  href={`/guide/${page.slug}`}
+                  className={`tile night ${pad} grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3`}
+                >
+                  <span className="text-dim text-[13px] font-medium tabular-nums">
+                    {number(page)}
+                  </span>
+                  <span>
+                    <span className={`${h3} text-ink block`}>{page.name}</span>
+                    <span className="text-dim mt-1.5 block max-w-[52ch] text-[16px] leading-[1.45]">
+                      {page.blurb}
+                    </span>
+                    <Counts page={page} />
+                  </span>
+                  <span aria-hidden="true" className="text-dim text-[16px]">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <p className="text-faint mt-10 text-[13px]">
+        <p
+          className={`tile text-dim col-span-12 px-6 py-5 text-[13px] md:px-9 xl:px-11`}
+        >
           {guide.length} pages · {hidden} things few know · the{" "}
           <a
             href="https://github.com/Vaccone-Software/lodestar/blob/main/GUIDE.md"
-            className="text-dim underline underline-offset-4"
+            className="text-ink underline underline-offset-4"
           >
             terse reference
           </a>{" "}
           in the repository, for the hand that wants it all on one screen
         </p>
-        <Foot className="border-hairline mt-12 border-t pt-6" />
       </main>
-    </>
+      <Foot />
+    </div>
   );
 }

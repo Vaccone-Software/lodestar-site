@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DownloadPill from "@/components/DownloadPill";
 import Foot from "@/components/Foot";
+import {
+  Fill,
+  bricks,
+  h1,
+  h2,
+  label,
+  lede,
+  pad,
+  wall,
+} from "@/components/Kiln";
 import Nav from "@/components/Nav";
 import { rivals } from "@/data/rivals";
 import { doors } from "@/data/doors";
@@ -63,26 +73,19 @@ export default async function Page({
   // other app off to the side.
   const cell = "border-hairline border-b px-2.5 py-3 align-top md:px-4";
   return (
-    <>
+    <div className={wall}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
       <Nav tag={tag} current={door.slug} />
-      <main
-        id="main"
-        className="mx-auto grid max-w-[1000px] gap-12 px-4 pt-10 pb-16 md:px-6"
-      >
-        <section>
-          <p className="text-dim text-[16px] font-medium">
+      <main id="main" className={bricks}>
+        <section className={`tile ${pad} col-span-12 lg:col-span-8`}>
+          <p className={label}>
             {door.name} · Lodestar and {rival.name}
           </p>
-          <h1 className="font-display mt-2 mb-4 max-w-[20ch] text-[clamp(36px,4.4vw,56px)] leading-[1.02] font-bold tracking-[-0.03em] text-balance">
-            {rival.h1}
-          </h1>
-          <p className="text-dim mb-8 max-w-[60ch] text-[18px] leading-[1.5]">
-            {rival.answer}
-          </p>
+          <h1 className={`${h1} mt-4 mb-5 max-w-[20ch]`}>{rival.h1}</h1>
+          <p className={`${lede} mb-9 max-w-[60ch]`}>{rival.answer}</p>
           <div className="inline-grid justify-items-stretch gap-3">
             <DownloadPill fallback={tag} />
             <span className="text-dim text-center text-[13px]">
@@ -90,8 +93,9 @@ export default async function Page({
             </span>
           </div>
         </section>
+        <Fill course="tall" terra="c" className="col-span-4" />
 
-        <section className="pane p-1 md:p-2">
+        <section className="tile night col-span-12 p-3 md:p-7 xl:p-9">
           <table className="w-full border-collapse text-left text-[14px] leading-[1.45] [overflow-wrap:anywhere] md:text-[15px]">
             <caption className="sr-only">
               Lodestar and {rival.name}, fact by fact
@@ -101,10 +105,16 @@ export default async function Page({
                 <th scope="col" className={`${cell} w-[26%] font-semibold`}>
                   <span className="sr-only">Fact</span>
                 </th>
-                <th scope="col" className={`${cell} text-ink font-semibold`}>
+                <th
+                  scope="col"
+                  className={`${cell} text-ink font-display text-[19px] font-semibold`}
+                >
                   Lodestar
                 </th>
-                <th scope="col" className={`${cell} font-semibold`}>
+                <th
+                  scope="col"
+                  className={`${cell} font-display text-[19px] font-semibold`}
+                >
                   {rival.name}
                 </th>
               </tr>
@@ -123,53 +133,53 @@ export default async function Page({
           </table>
         </section>
 
-        <section className="grid gap-6 md:grid-cols-2">
-          <div className="pane p-6">
-            <h2 className="mb-4 text-[18px] font-semibold tracking-[-0.01em]">
-              Choose {rival.name} if
-            </h2>
-            <ul className="grid gap-2.5">
-              {rival.theirs.map((line) => (
-                <li key={line} className="text-dim text-[15px] leading-[1.45]">
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="pane p-6">
-            <h2 className="mb-4 text-[18px] font-semibold tracking-[-0.01em]">
-              Choose Lodestar if
-            </h2>
-            <ul className="grid gap-2.5">
-              {rival.ours.map((line) => (
-                <li key={line} className="text-dim text-[15px] leading-[1.45]">
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={`/${door.slug}`}
-              className="text-dim hover:text-ink mt-5 inline-block text-[13px] font-medium transition-colors"
-            >
-              How {door.name} works
-            </a>
-          </div>
+        <section
+          className={`tile ${pad} col-span-12 md:col-span-6 lg:col-span-5`}
+        >
+          <h2 className={`${h2} mb-5`}>Choose {rival.name} if</h2>
+          <ul className="grid gap-2.5">
+            {rival.theirs.map((line) => (
+              <li key={line} className="text-dim text-[16px] leading-[1.5]">
+                {line}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section
+          className={`tile ${pad} col-span-12 md:col-span-6 lg:col-span-7`}
+        >
+          <h2 className={`${h2} mb-5`}>Choose Lodestar if</h2>
+          <ul className="grid gap-2.5">
+            {rival.ours.map((line) => (
+              <li key={line} className="text-dim text-[16px] leading-[1.5]">
+                {line}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={`/${door.slug}`}
+            className="text-dim hover:text-ink mt-6 inline-block text-[13px] font-medium transition-colors"
+          >
+            How {door.name} works
+          </a>
         </section>
 
-        <section className="text-faint text-[13px] leading-[1.6]">
-          <p>
+        <section
+          className={`tile text-dim ${pad} col-span-12 text-[13px] leading-[1.6]`}
+        >
+          <p className="max-w-[80ch]">
             What this page says of {rival.name} comes from its own pages, read{" "}
             {rival.checked}. {rival.name} is a trademark of its owner, and
             Lodestar is not affiliated with it. Something here out of date? Send
             a note from Lodestar&apos;s menu and it will be put right.
           </p>
-          <ul className="mt-2 grid gap-1">
+          <ul className="mt-3 grid gap-1">
             {rival.sources.map((url) => (
               <li key={url}>
                 <a
                   href={url}
                   rel="nofollow noopener"
-                  className="hover:text-dim break-all transition-colors"
+                  className="hover:text-ink break-all transition-colors"
                 >
                   {url}
                 </a>
@@ -177,8 +187,8 @@ export default async function Page({
             ))}
           </ul>
         </section>
-        <Foot />
       </main>
-    </>
+      <Foot />
+    </div>
   );
 }
